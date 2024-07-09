@@ -1,0 +1,139 @@
+{
+  "packageInformation": {
+    "crypto4cj/aescj": {
+      "moduleName": "crypto4cj",
+      "fileNameHash": "1829204399127368613",
+      "timeStamp": 1716965143,
+      "buildFlag": true,
+      "exeName": ""
+    },
+    "crypto4cj/digestcj": {
+      "moduleName": "crypto4cj",
+      "fileNameHash": "-6079840369389631855",
+      "timeStamp": 1716965143,
+      "buildFlag": true,
+      "exeName": ""
+    },
+    "crypto4cj/md5cj": {
+      "moduleName": "crypto4cj",
+      "fileNameHash": "-1484565873717380430",
+      "timeStamp": 1716965143,
+      "buildFlag": true,
+      "exeName": ""
+    },
+    "crypto4cj/bignumcj": {
+      "moduleName": "crypto4cj",
+      "fileNameHash": "-3202116660244084177",
+      "timeStamp": 1716965143,
+      "buildFlag": true,
+      "exeName": ""
+    },
+    "crypto4cj/dsacj": {
+      "moduleName": "crypto4cj",
+      "fileNameHash": "6272441456984124008",
+      "timeStamp": 1716965143,
+      "buildFlag": true,
+      "exeName": ""
+    },
+    "crypto4cj/dhcj": {
+      "moduleName": "crypto4cj",
+      "fileNameHash": "-5589456537861365915",
+      "timeStamp": 1716965143,
+      "buildFlag": true,
+      "exeName": ""
+    },
+    "crypto4cj/hmaccj": {
+      "moduleName": "crypto4cj",
+      "fileNameHash": "-4305755172361397611",
+      "timeStamp": 1716965143,
+      "buildFlag": true,
+      "exeName": ""
+    },
+    "crypto4cj/eccj": {
+      "moduleName": "crypto4cj",
+      "fileNameHash": "-3342877331937870798",
+      "timeStamp": 1716965143,
+      "buildFlag": true,
+      "exeName": ""
+    },
+    "crypto4cj/sha384cj": {
+      "moduleName": "crypto4cj",
+      "fileNameHash": "7245254405360297761",
+      "timeStamp": 1716965143,
+      "buildFlag": true,
+      "exeName": ""
+    },
+    "crypto4cj/sha224cj": {
+      "moduleName": "crypto4cj",
+      "fileNameHash": "-3971551088422637746",
+      "timeStamp": 1716965143,
+      "buildFlag": true,
+      "exeName": ""
+    },
+    "crypto4cj/rsacj": {
+      "moduleName": "crypto4cj",
+      "fileNameHash": "3874875030836990533",
+      "timeStamp": 1716965143,
+      "buildFlag": true,
+      "exeName": ""
+    },
+    "crypto4cj/sha1cj": {
+      "moduleName": "crypto4cj",
+      "fileNameHash": "6896091433422248372",
+      "timeStamp": 1716965143,
+      "buildFlag": true,
+      "exeName": ""
+    },
+    "crypto4cj/rc2cj": {
+      "moduleName": "crypto4cj",
+      "fileNameHash": "-1823569422467433166",
+      "timeStamp": 1716965143,
+      "buildFlag": true,
+      "exeName": ""
+    },
+    "crypto4cj/rc4cj": {
+      "moduleName": "crypto4cj",
+      "fileNameHash": "7448343457026070880",
+      "timeStamp": 1716965143,
+      "buildFlag": true,
+      "exeName": ""
+    },
+    "crypto4cj/sha256cj": {
+      "moduleName": "crypto4cj",
+      "fileNameHash": "8849256966556291557",
+      "timeStamp": 1716965143,
+      "buildFlag": true,
+      "exeName": ""
+    },
+    "crypto4cj/pbkdf2cj": {
+      "moduleName": "crypto4cj",
+      "fileNameHash": "3300704225444420921",
+      "timeStamp": 1716965143,
+      "buildFlag": true,
+      "exeName": ""
+    },
+    "crypto4cj/utils": {
+      "moduleName": "crypto4cj",
+      "fileNameHash": "-316693222143946585",
+      "timeStamp": 1716965143,
+      "buildFlag": true,
+      "exeName": ""
+    },
+    "crypto4cj/symmetrycj": {
+      "moduleName": "crypto4cj",
+      "fileNameHash": "-6357209770306608398",
+      "timeStamp": 1716965143,
+      "buildFlag": true,
+      "exeName": ""
+    },
+    "crypto4cj/sha512cj": {
+      "moduleName": "crypto4cj",
+      "fileNameHash": "-3916045818247083129",
+      "timeStamp": 1716965143,
+      "buildFlag": true,
+      "exeName": ""
+    }
+  },
+  "jsonHash": "5995875762407798392",
+  "moduleName": "crypto4cj"
+}
