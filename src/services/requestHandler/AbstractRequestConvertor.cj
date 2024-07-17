@@ -35,7 +35,7 @@ public open class AbstractRequestConvertor <: RestStorageService {
 
  static var log =   SdkLoggerFactory.getLogger("AbstractRequestConvertor")
     protected func getOptionInfoResult(bucketName: String, response: Response): GetBucketFSStatusResult {
-
+        log.info(bucketName)
         var headers = response.getHeaders()
 
         AbstractAuthentication.convertHeadersToMap(headers)

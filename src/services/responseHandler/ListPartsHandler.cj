@@ -126,6 +126,7 @@ public class ListPartsHandler <: SaxHandler {
     private var displayName = ""
 
     public func startElement(name: String, attrs: ArrayList<XmlAttr>): Unit {
+          println(attrs)
         curTag = name
         if ("Part" == name) {
             multipart = Multipart()

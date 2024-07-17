@@ -128,9 +128,10 @@ public class ObsUtil {
 
         var signUrl = ""
         //todo  缺少income  
-        if (false) {
-            signUrl = "/" + hostname + fullUrl
-        } else if (!bucketName.isEmpty() && endpoint != hostname && hostname.contains(bucketName)) {
+        // if (false) {
+        //     signUrl = "/" + hostname + fullUrl
+        // } else 
+        if (!bucketName.isEmpty() && endpoint != hostname && hostname.contains(bucketName)) {
             signUrl = "/" + bucketName + fullUrl
         }
 

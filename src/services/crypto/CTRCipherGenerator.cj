@@ -105,7 +105,7 @@ public class CTRCipherGenerator {
     public func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Array<UInt8> {
         var key = AESKEY()
         var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
-        var keyRet = aesSetDecryptKey(keys, 256, key)
+        aesSetDecryptKey(keys, 256, key)
         var data: ArrayList<Array<UInt8>> = arrayTo2Array(inside, Int64(AES_BLOCK_SIZE))
         var res: ArrayList<UInt8> = ArrayList<UInt8>()
         for (i in 0..data.size) {
@@ -126,7 +126,7 @@ public class CTRCipherGenerator {
     public func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Array<UInt8> {
         var key = AESKEY()
         var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
-        var keyRet = aesSetEncryptKey(keys, 256, key)
+        aesSetEncryptKey(keys, 256, key)
         var data: ArrayList<Array<UInt8>> = arrayTo2Array(inside, Int64(AES_BLOCK_SIZE))
         var res: ArrayList<UInt8> = ArrayList<UInt8>()
         for (i in 0..data.size) {

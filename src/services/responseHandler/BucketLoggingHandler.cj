@@ -50,6 +50,7 @@ public class BucketLoggingHandler <: SaxHandler {
     }
 
     public func startElement(name: String, attrs: ArrayList<XmlAttr>): Unit {
+        println(attrs)
         curTag = name
     }
     public func endElement(name: String): Unit {
@@ -71,8 +72,8 @@ public class BucketLoggingHandler <: SaxHandler {
                 currentGrantee = GroupGrantee()
                 currentGrantee.getOrThrow().setIdentifier(elementText)
 
-            case "DisplayName" => if (currentGrantee is CanonicalGrantee) {
-                (currentGrantee as CanonicalGrantee).getOrThrow().setDisplayName(elementText)
+            case "DisplayName" => if (currentGrantee.isSome() && currentGrantee.getOrThrow() is CanonicalGrantee) {
+                (currentGrantee.getOrThrow() as CanonicalGrantee).getOrThrow().setDisplayName(elementText)
             }
 
             case "Delivered" => currentDelivered = Bool.parse(elementText)

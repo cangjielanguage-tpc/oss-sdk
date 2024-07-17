@@ -101,6 +101,7 @@ public class BucketLifecycleConfigurationHandler <: SaxHandler {
     }
 
     public func endRule(content: String) {
+         println(content)
         config.addRule(latestRule.getOrThrow())
     }
 
@@ -128,7 +129,7 @@ public class BucketLifecycleConfigurationHandler <: SaxHandler {
 
     public func startElement(name: String, attrs: ArrayList<XmlAttr>): Unit {
         curTag = name
-      
+         println(attrs)
 
         match (name) {
             case "Expiration" => startExpiration()

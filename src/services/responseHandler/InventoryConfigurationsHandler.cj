@@ -48,6 +48,7 @@ public class InventoryConfigurationsHandler <: SaxHandler {
     }
 
     public func startElement(name: String, attrs: ArrayList<XmlAttr>) {
+          println(attrs)
         curTag = name
     }
 

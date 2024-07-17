@@ -37,7 +37,7 @@ public class testObject {
         putObjectRequest.setInput(byteStream)
         putObjectRequest.setBucketName("testobjectbucket")
         putObjectRequest.setObjectKey("testcangjieObject")
-        var obsfile = obsClient.putObject(putObjectRequest)
+        obsClient.putObject(putObjectRequest)
 
         //设置对象元数据
         var request = SetObjectMetadataRequest("testobjectbucket", "testcangjieObject")
@@ -104,7 +104,7 @@ public class testObject {
         putObjectRequest1.setInput(byteStream1)
         putObjectRequest1.setBucketName("testobjectbucket")
         putObjectRequest1.setObjectKey("testcangjieObject1")
-        var obsfile1 = obsClient.putObject(putObjectRequest1)
+        obsClient.putObject(putObjectRequest1)
 
         //对象流上传
         var putObjectRequest2 = PutObjectRequest()
@@ -262,7 +262,7 @@ public class testObject {
         obsClient.createBucket(createBucketRequest1)
         //文件上传
         var path = Path("src/obstest/breakpoint.txt")
-        var file = File(path, OpenOption.Open(true, false))
+        var file = File("src/obstest/breakpoint.txt", OpenOption.Open(true, false))
         var putObjectRequest = PutObjectRequest()
         putObjectRequest.setFile(file)
         putObjectRequest.setFileName("breakpoint.txt")

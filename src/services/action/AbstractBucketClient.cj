@@ -838,7 +838,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
             ObsUtil.changeFromObsConfiguration(endPoint.getOrThrow())
         )
         var url = ObsUtil.addProtocol(hostName, true, "/" + putObjectRequest.getObjectKey())
-        var requestParameters: Map<String, String> = HashMap<String, String>()
 
         var body = RealRequestBody.create(Option<MediaType>.None, "")
 
@@ -1087,7 +1086,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         }
 
         //对象设置头,加密使用
-        var contentLength = body.getContentLength()
         if (getObjectRequest.getUserHeaders().size > 0) {
             for ((k, v) in getObjectRequest.getUserHeaders()) {
                 requestbuilder.header(k, v)
@@ -1288,6 +1286,7 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
     protected func getObsFSAttributeFromResponse(bucketName: String, response: Response, needDecode: Bool) {
         var lastModifiedDate = Option<DateTime>.None
         var lastModified = response.getHeader(CommonHeaders.LAST_MODIFIED)
+        LOGGER.info(bucketName)
         if (lastModified.isSome()) {
             try {
                 lastModifiedDate = ServiceUtils.parseRfc822Date(lastModified.getOrThrow())
@@ -2761,7 +2760,7 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
             var isread = true
             var readNum = 0
             //首次读取
-            var readFlag = true
+            var readFlag = false
             var progressManager = Option<ProgressManager>.None
             var progressInterval = 100 * 1024
             if (getObjectRequest.getProgressInterval() > 0) {
@@ -3516,7 +3515,7 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
     public func uploadPartImpl(request: UploadPartRequest): UploadPartResult {
         var requestParameters: HashMap<String, String> = HashMap<String, String>()
         var headers: HashMap<String, String> = HashMap<String, String>()
-        var objectMetadata = RequestConvertor().transUploadPartRequest(request, requestParameters, headers)
+       RequestConvertor().transUploadPartRequest(request, requestParameters, headers)
 
         let requestbuilder: RequestBuilder = Request.builder()
         var hostName = ObsUtil.getHostName(
@@ -3975,7 +3974,7 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         originPolicy: StringBuilder, longDate: String, credential: String) {
         var params: HashMap<String, Any> = prepareSignatureParameters(request, isV4, securityToken.getOrThrow(),
             longDate, credential)
-
+        LOGGER.info(securityKey)
         var matchAnyBucket = true
         var matchAnyKey = true
 

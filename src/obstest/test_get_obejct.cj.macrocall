@@ -1,0 +1,367 @@
+/**
+ * Copyright 2024 Primeton Information Technologies, Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *    http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * Runtime Library Exception to the Apache 2.0 License:
+ *
+ * As an exception, if you use this Software to compile your source code and
+ * portions of this Software are embedded into the binary product as a result,
+ * you may redistribute such product without providing attribution as would
+ * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
+ */
+package obstest
+
+/* ===== Emitted by MacroCall @Test in test_get_obejct.cj:25:1 ===== */
+/* 25.1 */@Attribute[TEST_GENERATED] class testGetObject <: unittest.TestCases {
+/* 25.2 */    private var inited: Bool = false
+/* 25.3 */    protected override func initCases() {
+/* 25.4 */        
+/* 25.5 */        if(inited) { return }
+/* 25.6 */        inited = true
+/* 25.7 */        super.initCases()
+/* 25.8 */        super.getTestInfo().config = classConfiguration()
+/* 25.9 */        
+/* 25.10 */        { =>
+/* 25.11 */            let getObjectTestFunc = { => getObject();() }
+/* 25.12 */            addCase(
+/* 25.13 */            SimpleTestCase(
+/* 25.14 */            false,
+/* 25.15 */            "getObject",
+/* 25.16 */            getObjectTestFunc,
+/* 25.17 */            timeout: TimeoutInfo.NoTimeout.
+/* 25.18 */            applyDefault(TimeoutInfo.NoTimeout).
+/* 25.19 */            applyDefault(TimeoutInfo.fromDefaultConfiguration())
+/* 25.20 */            )
+/* 25.21 */            )
+/* 25.22 */        }()
+/* 25.23 */        
+/* 25.24 */        { =>
+/* 25.25 */            let getObjectScheduleTestFunc = { => getObjectSchedule();() }
+/* 25.26 */            addCase(
+/* 25.27 */            SimpleTestCase(
+/* 25.28 */            false,
+/* 25.29 */            "getObjectSchedule",
+/* 25.30 */            getObjectScheduleTestFunc,
+/* 25.31 */            timeout: TimeoutInfo.NoTimeout.
+/* 25.32 */            applyDefault(TimeoutInfo.NoTimeout).
+/* 25.33 */            applyDefault(TimeoutInfo.fromDefaultConfiguration())
+/* 25.34 */            )
+/* 25.35 */            )
+/* 25.36 */        }()
+/* 25.37 */        
+/* 25.38 */        { =>
+/* 25.39 */            let testGetObjectTestFunc = { => testGetObject();() }
+/* 25.40 */            addCase(
+/* 25.41 */            SimpleTestCase(
+/* 25.42 */            false,
+/* 25.43 */            "testGetObject",
+/* 25.44 */            testGetObjectTestFunc,
+/* 25.45 */            timeout: TimeoutInfo.NoTimeout.
+/* 25.46 */            applyDefault(TimeoutInfo.NoTimeout).
+/* 25.47 */            applyDefault(TimeoutInfo.fromDefaultConfiguration())
+/* 25.48 */            )
+/* 25.49 */            )
+/* 25.50 */        }()
+/* 25.51 */        
+/* 25.52 */        { =>
+/* 25.53 */            let testRestoreObjectTestFunc = { => testRestoreObject();() }
+/* 25.54 */            addCase(
+/* 25.55 */            SimpleTestCase(
+/* 25.56 */            false,
+/* 25.57 */            "testRestoreObject",
+/* 25.58 */            testRestoreObjectTestFunc,
+/* 25.59 */            timeout: TimeoutInfo.NoTimeout.
+/* 25.60 */            applyDefault(TimeoutInfo.NoTimeout).
+/* 25.61 */            applyDefault(TimeoutInfo.fromDefaultConfiguration())
+/* 25.62 */            )
+/* 25.63 */            )
+/* 25.64 */        }()
+/* 25.65 */        
+/* 25.66 */        { =>
+/* 25.67 */            let testGetObject1TestFunc = { => testGetObject1();() }
+/* 25.68 */            addCase(
+/* 25.69 */            SimpleTestCase(
+/* 25.70 */            false,
+/* 25.71 */            "testGetObject1",
+/* 25.72 */            testGetObject1TestFunc,
+/* 25.73 */            timeout: TimeoutInfo.NoTimeout.
+/* 25.74 */            applyDefault(TimeoutInfo.NoTimeout).
+/* 25.75 */            applyDefault(TimeoutInfo.fromDefaultConfiguration())
+/* 25.76 */            )
+/* 25.77 */            )
+/* 25.78 */        }()
+/* 25.79 */        
+/* 25.80 */        { =>
+/* 25.81 */            let testDownloadFileTestFunc = { => testDownloadFile();() }
+/* 25.82 */            addCase(
+/* 25.83 */            SimpleTestCase(
+/* 25.84 */            false,
+/* 25.85 */            "testDownloadFile",
+/* 25.86 */            testDownloadFileTestFunc,
+/* 25.87 */            timeout: TimeoutInfo.NoTimeout.
+/* 25.88 */            applyDefault(TimeoutInfo.NoTimeout).
+/* 25.89 */            applyDefault(TimeoutInfo.fromDefaultConfiguration())
+/* 25.90 */            )
+/* 25.91 */            )
+/* 25.92 */        }()
+/* 25.93 */        
+/* 25.94 */        { =>
+/* 25.95 */            let testGetObject2TestFunc = { => testGetObject2();() }
+/* 25.96 */            addCase(
+/* 25.97 */            SimpleTestCase(
+/* 25.98 */            false,
+/* 25.99 */            "testGetObject2",
+/* 25.100 */            testGetObject2TestFunc,
+/* 25.101 */            timeout: TimeoutInfo.NoTimeout.
+/* 25.102 */            applyDefault(TimeoutInfo.NoTimeout).
+/* 25.103 */            applyDefault(TimeoutInfo.fromDefaultConfiguration())
+/* 25.104 */            )
+/* 25.105 */            )
+/* 25.106 */        }()
+/* 25.107 */        
+/* 25.108 */        { =>
+/* 25.109 */            let testCreateTemporarySignatureTestFunc = { => testCreateTemporarySignature();() }
+/* 25.110 */            addCase(
+/* 25.111 */            SimpleTestCase(
+/* 25.112 */            false,
+/* 25.113 */            "testCreateTemporarySignature",
+/* 25.114 */            testCreateTemporarySignatureTestFunc,
+/* 25.115 */            timeout: TimeoutInfo.NoTimeout.
+/* 25.116 */            applyDefault(TimeoutInfo.NoTimeout).
+/* 25.117 */            applyDefault(TimeoutInfo.fromDefaultConfiguration())
+/* 25.118 */            )
+/* 25.119 */            )
+/* 25.120 */        }()
+/* 25.121 */        return
+/* 25.122 */    }
+/* 25.123 */    private func classConfiguration(): unittest.Configuration {
+/* 25.124 */        let configuration =(unittest.defaultConfiguration()).clone()
+/* 25.125 */        
+/* 25.126 */        return configuration
+/* 25.127 */    }
+/* 25.128 */    @Attribute[TestCase_45]
+/* 25.129 */    public func getObject() {
+/* 25.130 */        var createBucketRequest = CreateBucketRequest("cn-east-3", "testgetobject")
+/* 25.131 */        obsClient.createBucket(createBucketRequest)
+/* 25.132 */        var putObjectRequest1 = PutObjectRequest()
+/* 25.133 */        var str1 = "hello world  hello cangjie"
+/* 25.134 */        var byteStream1 = ByteArrayStream()
+/* 25.135 */        byteStream1.write(str1.toArray())
+/* 25.136 */        putObjectRequest1.setInput(byteStream1)
+/* 25.137 */        putObjectRequest1.setBucketName("testgetobject")
+/* 25.138 */        putObjectRequest1.setObjectKey("getobjectTest")
+/* 25.139 */        var obsfile1 = obsClient.putObject(putObjectRequest1)
+/* 25.140 */        println(obsfile1.getObjectUrl())
+/* 25.141 */        var putObjectRequest2 = PutObjectRequest()
+/* 25.142 */        var str2 = "hello world  hello cangjie1111"
+/* 25.143 */        var byteStream2 = ByteArrayStream()
+/* 25.144 */        byteStream2.write(str2.toArray())
+/* 25.145 */        putObjectRequest2.setInput(byteStream2)
+/* 25.146 */        putObjectRequest2.setBucketName("testgetobject")
+/* 25.147 */        putObjectRequest2.setObjectKey("getobjectTest1")
+/* 25.148 */        var obsfile2 = obsClient.putObject(putObjectRequest2)
+/* 25.149 */        println(obsfile2.getObjectUrl())
+/* 25.150 */        var putObjectRequest3 = PutObjectRequest()
+/* 25.151 */        var str3 = "hello world  hello cangjie22222"
+/* 25.152 */        var byteStream3 = ByteArrayStream()
+/* 25.153 */        byteStream3.write(str3.toArray())
+/* 25.154 */        putObjectRequest3.setInput(byteStream3)
+/* 25.155 */        putObjectRequest3.setBucketName("testgetobject")
+/* 25.156 */        putObjectRequest3.setObjectKey("getobjectTest2")
+/* 25.157 */        var obsfile3 = obsClient.putObject(putObjectRequest3)
+/* 25.158 */        println(obsfile3.getObjectUrl())
+/* 25.159 */        var putObjectRequest4 = PutObjectRequest()
+/* 25.160 */        var str4 = "hello world  hello cangjie3333"
+/* 25.161 */        var byteStream4 = ByteArrayStream()
+/* 25.162 */        byteStream4.write(str4.toArray())
+/* 25.163 */        putObjectRequest4.setInput(byteStream4)
+/* 25.164 */        putObjectRequest4.setBucketName("testgetobject")
+/* 25.165 */        putObjectRequest4.setObjectKey("getobjectTest3")
+/* 25.166 */        var obsfile4 = obsClient.putObject(putObjectRequest4)
+/* 25.167 */        println(obsfile4.getObjectUrl())
+/* 25.168 */        var getObjectRequest = GetObjectRequest()
+/* 25.169 */        getObjectRequest.rangeStart = 0
+/* 25.170 */        getObjectRequest.rangeEnd = 5
+/* 25.171 */        getObjectRequest.setBucketName("testgetobject")
+/* 25.172 */        getObjectRequest.setObjectKey("getobjectTest")
+/* 25.173 */        var obsobject = obsClient.getObject(getObjectRequest)
+/* 25.174 */        var input = obsobject.getInputStream().getOrThrow()
+/* 25.175 */        let output = ByteArrayStream()
+/* 25.176 */        IOUtils.copyToStream(input, output)
+/* 25.177 */        println(output.bytes().toString())
+/* 25.178 */        println(String.fromUtf8(output.bytes()))
+/* 25.179 */    }
+/* 25.180 */    
+/* 25.181 */    @Attribute[TestCase_46]
+/* 25.182 */    public func getObjectSchedule() {
+/* 25.183 */        var getObjectRequest = GetObjectRequest()
+/* 25.184 */        getObjectRequest.setProgressListener(PutProgressListener())
+/* 25.185 */        getObjectRequest.setBucketName("testgetobject")
+/* 25.186 */        getObjectRequest.setObjectKey("getobjectTest")
+/* 25.187 */        obsClient.getObject(getObjectRequest)
+/* 25.188 */    }
+/* 25.189 */    
+/* 25.190 */    @Attribute[TestCase_47]
+/* 25.191 */    public func testGetObject() {
+/* 25.192 */        var getObject = GetObjectRequest()
+/* 25.193 */        getObject.getRangeEnd()
+/* 25.194 */        getObject.getRangeStart()
+/* 25.195 */        getObject.setIfMatchTag("")
+/* 25.196 */        getObject.setProgressInterval(0)
+/* 25.197 */        getObject.getProgressInterval()
+/* 25.198 */        getObject.setTtl(0)
+/* 25.199 */        getObject.getTtl()
+/* 25.200 */        getObject.setIfModifiedSince(DateTime.now())
+/* 25.201 */        getObject.setIfUnmodifiedSince(DateTime.now())
+/* 25.202 */        getObject.getIfModifiedSince()
+/* 25.203 */        getObject.getIfUnmodifiedSince()
+/* 25.204 */        var request = GetObjectRequest("testgetobject", "getobjectTest")
+/* 25.205 */        var replaceMetadata = ObjectRepleaceMetadata()
+/* 25.206 */        replaceMetadata.setContentType("image/jpeg")
+/* 25.207 */        request.setReplaceMetadata(replaceMetadata)
+/* 25.208 */        var obsObject = obsClient.getObject(request)
+/* 25.209 */        println(obsObject.getMetadata().getOrThrow().getContentType())
+/* 25.210 */        println("getObject successfully")
+/* 25.211 */    }
+/* 25.212 */    
+/* 25.213 */    @Attribute[TestCase_48]
+/* 25.214 */    public func testRestoreObject() {
+/* 25.215 */        var createBucketRequest = CreateBucketRequest("cn-east-3", "testrestoreobjectbucket")
+/* 25.216 */        createBucketRequest.setAcl(AccessControlList.REST_CANNED_PUBLIC_READ)
+/* 25.217 */        createBucketRequest.setStorageClass(StorageClassEnum.COLD)
+/* 25.218 */        obsClient.createBucket(createBucketRequest)
+/* 25.219 */        var putObjectRequest = PutObjectRequest()
+/* 25.220 */        var str = "hello world  hello cangjie"
+/* 25.221 */        var byteStream = ByteArrayStream()
+/* 25.222 */        byteStream.write(str.toArray())
+/* 25.223 */        putObjectRequest.setInput(byteStream)
+/* 25.224 */        putObjectRequest.setBucketName("testrestoreobjectbucket")
+/* 25.225 */        putObjectRequest.setObjectKey("RestoreObject")
+/* 25.226 */        var obsfile = obsClient.putObject(putObjectRequest)
+/* 25.227 */        println(obsfile.getObjectUrl())
+/* 25.228 */        var request: RestoreObjectRequest = RestoreObjectRequest("testrestoreobjectbucket", "RestoreObject", 1)
+/* 25.229 */        request.setRestoreTier(RestoreTierEnum.EXPEDITED)
+/* 25.230 */        obsClient.restoreObject(request)
+/* 25.231 */        println("RestoreObject successfully")
+/* 25.232 */    }
+/* 25.233 */    
+/* 25.234 */    @Attribute[TestCase_49]
+/* 25.235 */    public func testGetObject1() {
+/* 25.236 */        var request = PutObjectRequest("testgetobject", "matedateTest")
+/* 25.237 */        var metadata = ObjectMetadata()
+/* 25.238 */        metadata.addUserMetadata("property", "property-value")
+/* 25.239 */        request.setMetadata(metadata)
+/* 25.240 */        obsClient.putObject(request)
+/* 25.241 */        var request1 = GetObjectRequest("testgetobject", "matedateTest")
+/* 25.242 */        var obsObject = obsClient.getObject(request1)
+/* 25.243 */        println("getObject successfully")
+/* 25.244 */        println(obsObject.getMetadata().getOrThrow().getContentType())
+/* 25.245 */        println(obsObject.getMetadata().getOrThrow().getUserMetadata("property").getOrThrow() as String)
+/* 25.246 */        for((k, v) in metadata.getAllMetadata()) {
+/* 25.247 */            println(k)
+/* 25.248 */            println(v as String)
+/* 25.249 */        }
+/* 25.250 */    }
+/* 25.251 */    
+/* 25.252 */    @Attribute[TestCase_50]
+/* 25.253 */    public func testDownloadFile() {
+/* 25.254 */        var downloadFileRequestTest = DownloadFileRequest("", "")
+/* 25.255 */        downloadFileRequestTest.setTaskNum(0)
+/* 25.256 */        downloadFileRequestTest.getTaskNum()
+/* 25.257 */        downloadFileRequestTest.setIfModifiedSince(DateTime.now())
+/* 25.258 */        downloadFileRequestTest.getIfModifiedSince()
+/* 25.259 */        downloadFileRequestTest.setIfUnmodifiedSince(DateTime.now())
+/* 25.260 */        downloadFileRequestTest.getIfUnmodifiedSince()
+/* 25.261 */        downloadFileRequestTest.setIfMatchTag("")
+/* 25.262 */        downloadFileRequestTest.getIfMatchTag()
+/* 25.263 */        downloadFileRequestTest.setVersionId("")
+/* 25.264 */        downloadFileRequestTest.getVersionId()
+/* 25.265 */        downloadFileRequestTest.setTtl(0)
+/* 25.266 */        downloadFileRequestTest.getTtl()
+/* 25.267 */        downloadFileRequestTest.setProgressInterval(0)
+/* 25.268 */        downloadFileRequestTest.getProgressInterval()
+/* 25.269 */        var path = Path("src/obstest/breakpoint.txt")
+/* 25.270 */        var file = File(path, OpenOption.Open(true, false))
+/* 25.271 */        var putObjectRequest = PutObjectRequest()
+/* 25.272 */        putObjectRequest.setFile(file)
+/* 25.273 */        putObjectRequest.setFileName("breakpoint.txt")
+/* 25.274 */        putObjectRequest.setBucketName("testgetobject")
+/* 25.275 */        putObjectRequest.setObjectKey("breakpoint.txt")
+/* 25.276 */        var obsfile = obsClient.putObject(putObjectRequest)
+/* 25.277 */        println(obsfile.getObjectUrl())
+/* 25.278 */        var request: DownloadFileRequest = DownloadFileRequest("testgetobject", "breakpoint.txt")
+/* 25.279 */        request.setDownloadFile("./breakpoint.txt")
+/* 25.280 */        request.setPartSize(10 * 4096)
+/* 25.281 */        request.setEnableCheckpoint(true)
+/* 25.282 */        var result: DownloadFileResult = DownloadResumableClient(obsClient).downloadFileResume(request)
+/* 25.283 */        println("Etag: ${result.getObjectMetadata().getOrThrow().getEtag().getOrThrow()}")
+/* 25.284 */    }
+/* 25.285 */    
+/* 25.286 */    @Attribute[TestCase_51]
+/* 25.287 */    public func testGetObject2() {
+/* 25.288 */        var putObjectRequest = PutObjectRequest()
+/* 25.289 */        var path = Path("src/obstest/testimg.jpg")
+/* 25.290 */        var file = File(path, OpenOption.Open(true, false))
+/* 25.291 */        putObjectRequest.setFile(file)
+/* 25.292 */        putObjectRequest.setFileName("testimg.jpg")
+/* 25.293 */        putObjectRequest.setBucketName("testgetobject")
+/* 25.294 */        putObjectRequest.setObjectKey("testimg.jpg")
+/* 25.295 */        var obsfile = obsClient.putObject(putObjectRequest)
+/* 25.296 */        var request = GetObjectRequest("testgetobject", "testimg.jpg")
+/* 25.297 */        request.setImageProcess("image/resize,m_fixed,w_100,h_100/rotate,90")
+/* 25.298 */        var obsObject = obsClient.getObject(request)
+/* 25.299 */        println("getObject successfully")
+/* 25.300 */    }
+/* 25.301 */    
+/* 25.302 */    @Attribute[TestCase_52]
+/* 25.303 */    public func testCreateTemporarySignature() {
+/* 25.304 */        var expireSeconds = 3600
+/* 25.305 */        var request = TemporarySignatureRequest()
+/* 25.306 */        request.setMethod(HttpMethodEnum.GET)
+/* 25.307 */        request.setExpires(expireSeconds)
+/* 25.308 */        request.setBucketName("testgetobject")
+/* 25.309 */        request.setObjectKey("testimg.jpg")
+/* 25.310 */        var queryParams = HashMap < String, String >()
+/* 25.311 */        queryParams.put("x-image-process", "image/resize,m_fixed,w_100,h_100/rotate,90")
+/* 25.312 */        request.setQueryParams(queryParams)
+/* 25.313 */        var response = obsClient.createTemporarySignature(request)
+/* 25.314 */        println("getSignedUrl successfully")
+/* 25.315 */        println(response.getSignedUrl())
+/* 25.316 */    }
+/* 25.317 */    
+/* 25.318 */    init() {
+/* 25.319 */        name = "testGetObject"
+/* 25.320 */        info.name = "testGetObject"
+/* 25.321 */        isParallel_ = false
+/* 25.322 */    }
+/* 25.323 */}
+/* 25.324 */
+/* 25.325 */
+/* 25.326 */extend unittest.TestPackage {
+/* 25.327 */    @Attribute[TEST_REGISTER]
+/* 25.328 */    func registertestGetObject() {
+/* 25.329 */        add(testGetObject())
+/* 25.330 */    }
+/* 25.331 */}
+/* 25.332 */
+/* ===== End of the Emit ===== */
+
+public class PutProgressListener <: ProgressListener {
+    public override func progressChanged(status: ProgressStatus) {
+        // 获取上传平均速率
+        println("AverageSpeed:" + status.getAverageSpeed().toString());
+        // 获取上传进度百分比
+        println("TransferPercentage:" + status.getTransferPercentage().toString());
+    }
+}

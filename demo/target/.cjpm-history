@@ -1,0 +1,204 @@
+{
+  "resolves": [
+    {
+      "moduleName": "demotest",
+      "modulePath": ".",
+      "packagePath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\demo\\src",
+      "fullName": "demotest/default",
+      "isMacroPackage": false,
+      "output-type": "executable",
+      "compile-option": "",
+      "native-compile-option": "",
+      "customized-option": {},
+      "link-option": "",
+      "native-link-option": "",
+      "requires": [
+        "obs4cj/services.client",
+        "obs4cj/services.model",
+        "obs4cj/util"
+      ],
+      "c_libs": {},
+      "isTestPkg": false
+    }
+  ],
+  "binDeps": {
+    "demotest": {
+      "package-requires": {
+        "obs4cj/logger": {
+          "isMacroPackage": false,
+          "requires": [],
+          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
+          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
+          "libName": "obs4cj_logger"
+        },
+        "obs4cj/util": {
+          "isMacroPackage": false,
+          "requires": [
+            "httpclient4cj/httpclient4cj",
+            "obs4cj/logger",
+            "obs4cj/services.exception"
+          ],
+          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
+          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
+          "libName": "obs4cj_util"
+        },
+        "obs4cj/services.exception": {
+          "isMacroPackage": false,
+          "requires": [],
+          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
+          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
+          "libName": "obs4cj_services.exception"
+        },
+        "obs4cj/services.action": {
+          "isMacroPackage": false,
+          "requires": [
+            "httpclient4cj/httpclient4cj",
+            "obs4cj/logger",
+            "obs4cj/services",
+            "obs4cj/services.model",
+            "obs4cj/services.progress",
+            "obs4cj/services.requestHandler",
+            "obs4cj/services.responseHandler",
+            "obs4cj/util"
+          ],
+          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
+          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
+          "libName": "obs4cj_services.action"
+        },
+        "obs4cj/services.client": {
+          "isMacroPackage": false,
+          "requires": [
+            "obs4cj/logger",
+            "obs4cj/services",
+            "obs4cj/services.action",
+            "obs4cj/services.exception",
+            "obs4cj/services.model",
+            "obs4cj/util"
+          ],
+          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
+          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
+          "libName": "obs4cj_services.client"
+        },
+        "obs4cj/services.progress": {
+          "isMacroPackage": false,
+          "requires": [
+            "obs4cj/services.model"
+          ],
+          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
+          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
+          "libName": "obs4cj_services.progress"
+        },
+        "obs4cj/services.responseHandler": {
+          "isMacroPackage": false,
+          "requires": [
+            "obs4cj/logger",
+            "obs4cj/services.model",
+            "obs4cj/util"
+          ],
+          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
+          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
+          "libName": "obs4cj_services.responseHandler"
+        },
+        "obs4cj/services.crypto": {
+          "isMacroPackage": false,
+          "requires": [
+            "crypto4cj/aescj",
+            "crypto4cj/symmetrycj",
+            "crypto4cj/utils",
+            "obs4cj/logger",
+            "obs4cj/services.client",
+            "obs4cj/services.model",
+            "obs4cj/util"
+          ],
+          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
+          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
+          "libName": "obs4cj_services.crypto"
+        },
+        "obs4cj/testFile": {
+          "isMacroPackage": false,
+          "requires": [
+            "obs4cj/services.client",
+            "obs4cj/services.crypto",
+            "obs4cj/services.model",
+            "obs4cj/util"
+          ],
+          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
+          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
+          "libName": "obs4cj_testFile"
+        },
+        "obs4cj/services": {
+          "isMacroPackage": false,
+          "requires": [
+            "httpclient4cj/httpclient4cj",
+            "obs4cj/logger",
+            "obs4cj/services.model",
+            "obs4cj/util"
+          ],
+          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
+          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
+          "libName": "obs4cj_services"
+        },
+        "obs4cj/obstest": {
+          "isMacroPackage": false,
+          "requires": [
+            "obs4cj/services",
+            "obs4cj/services.client",
+            "obs4cj/services.exception",
+            "obs4cj/services.model",
+            "obs4cj/util"
+          ],
+          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
+          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
+          "libName": "obs4cj_obstest"
+        },
+        "obs4cj/services.model": {
+          "isMacroPackage": false,
+          "requires": [
+            "obs4cj/util"
+          ],
+          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
+          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
+          "libName": "obs4cj_services.model"
+        },
+        "httpclient4cj/httpclient4cj": {
+          "isMacroPackage": false,
+          "requires": [],
+          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\lib",
+          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\lib\\httpclient4cj",
+          "libName": "httpclient4cj_httpclient4cj"
+        },
+        "obs4cj/services.requestHandler": {
+          "isMacroPackage": false,
+          "requires": [
+            "httpclient4cj/httpclient4cj",
+            "obs4cj/logger",
+            "obs4cj/services",
+            "obs4cj/services.model",
+            "obs4cj/services.progress",
+            "obs4cj/util"
+          ],
+          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
+          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
+          "libName": "obs4cj_services.requestHandler"
+        }
+      },
+      "packageRequiresSort": [
+        "httpclient4cj/httpclient4cj",
+        "obs4cj/logger",
+        "obs4cj/services.exception",
+        "obs4cj/util",
+        "obs4cj/services.model",
+        "obs4cj/services",
+        "obs4cj/services.progress",
+        "obs4cj/services.requestHandler",
+        "obs4cj/services.responseHandler",
+        "obs4cj/services.action",
+        "obs4cj/services.client",
+        "obs4cj/obstest",
+        "obs4cj/services.crypto",
+        "obs4cj/testFile"
+      ]
+    }
+  },
+  "crossBinDeps": {}
+}

@@ -75,6 +75,7 @@ public class DeleteObjectsHandler <: SaxHandler {
     }
 
     public func startElement(name: String, attrs: ArrayList<XmlAttr>) {
+          println(attrs)
         if (name == "DeleteResult") {
             result = DeleteObjectsResult()
         }

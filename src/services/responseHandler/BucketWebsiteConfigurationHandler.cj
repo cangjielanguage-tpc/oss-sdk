@@ -48,6 +48,7 @@ public class BucketWebsiteConfigurationHandler <: SaxHandler {
     }
 
     public func startElement(name: String, attrs: ArrayList<XmlAttr>): Unit {
+          println(attrs)
         curTag = name
         match (name) {
             case "RedirectAllRequestsTo" =>

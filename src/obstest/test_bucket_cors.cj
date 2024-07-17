@@ -63,7 +63,7 @@ public class testBucketCros {
         rules.append(rule)
         cors.setRules(rules)
         var request = SetBucketCorsRequest("testsetbucketcors", cors)
-        var ret = obsClient.setBucketCors(request)
+        obsClient.setBucketCors(request)
         println("setBucketCors successfully")
     }
 

@@ -1,0 +1,615 @@
+/**
+ * Copyright 2024 Primeton Information Technologies, Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *    http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * Runtime Library Exception to the Apache 2.0 License:
+ *
+ * As an exception, if you use this Software to compile your source code and
+ * portions of this Software are embedded into the binary product as a result,
+ * you may redistribute such product without providing attribution as would
+ * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
+ */
+package obstest
+
+import services.exception.*
+
+/* ===== Emitted by MacroCall @Test in test_put_object.cj:27:1 ===== */
+/* 27.1 */@Attribute[TEST_GENERATED] class testPutObject <: unittest.TestCases {
+/* 27.2 */    private var inited: Bool = false
+/* 27.3 */    protected override func initCases() {
+/* 27.4 */        
+/* 27.5 */        if(inited) { return }
+/* 27.6 */        inited = true
+/* 27.7 */        super.initCases()
+/* 27.8 */        super.getTestInfo().config = classConfiguration()
+/* 27.9 */        
+/* 27.10 */        { =>
+/* 27.11 */            let putObjectByFileTestFunc = { => putObjectByFile();() }
+/* 27.12 */            addCase(
+/* 27.13 */            SimpleTestCase(
+/* 27.14 */            false,
+/* 27.15 */            "putObjectByFile",
+/* 27.16 */            putObjectByFileTestFunc,
+/* 27.17 */            timeout: TimeoutInfo.NoTimeout.
+/* 27.18 */            applyDefault(TimeoutInfo.NoTimeout).
+/* 27.19 */            applyDefault(TimeoutInfo.fromDefaultConfiguration())
+/* 27.20 */            )
+/* 27.21 */            )
+/* 27.22 */        }()
+/* 27.23 */        
+/* 27.24 */        { =>
+/* 27.25 */            let putObjectByInputTestFunc = { => putObjectByInput();() }
+/* 27.26 */            addCase(
+/* 27.27 */            SimpleTestCase(
+/* 27.28 */            false,
+/* 27.29 */            "putObjectByInput",
+/* 27.30 */            putObjectByInputTestFunc,
+/* 27.31 */            timeout: TimeoutInfo.NoTimeout.
+/* 27.32 */            applyDefault(TimeoutInfo.NoTimeout).
+/* 27.33 */            applyDefault(TimeoutInfo.fromDefaultConfiguration())
+/* 27.34 */            )
+/* 27.35 */            )
+/* 27.36 */        }()
+/* 27.37 */        
+/* 27.38 */        { =>
+/* 27.39 */            let putObjectScheduleTestFunc = { => putObjectSchedule();() }
+/* 27.40 */            addCase(
+/* 27.41 */            SimpleTestCase(
+/* 27.42 */            false,
+/* 27.43 */            "putObjectSchedule",
+/* 27.44 */            putObjectScheduleTestFunc,
+/* 27.45 */            timeout: TimeoutInfo.NoTimeout.
+/* 27.46 */            applyDefault(TimeoutInfo.NoTimeout).
+/* 27.47 */            applyDefault(TimeoutInfo.fromDefaultConfiguration())
+/* 27.48 */            )
+/* 27.49 */            )
+/* 27.50 */        }()
+/* 27.51 */        
+/* 27.52 */        { =>
+/* 27.53 */            let creatdDirectoryTestFunc = { => creatdDirectory();() }
+/* 27.54 */            addCase(
+/* 27.55 */            SimpleTestCase(
+/* 27.56 */            false,
+/* 27.57 */            "creatdDirectory",
+/* 27.58 */            creatdDirectoryTestFunc,
+/* 27.59 */            timeout: TimeoutInfo.NoTimeout.
+/* 27.60 */            applyDefault(TimeoutInfo.NoTimeout).
+/* 27.61 */            applyDefault(TimeoutInfo.fromDefaultConfiguration())
+/* 27.62 */            )
+/* 27.63 */            )
+/* 27.64 */        }()
+/* 27.65 */        
+/* 27.66 */        { =>
+/* 27.67 */            let setMetadataTestFunc = { => setMetadata();() }
+/* 27.68 */            addCase(
+/* 27.69 */            SimpleTestCase(
+/* 27.70 */            false,
+/* 27.71 */            "setMetadata",
+/* 27.72 */            setMetadataTestFunc,
+/* 27.73 */            timeout: TimeoutInfo.NoTimeout.
+/* 27.74 */            applyDefault(TimeoutInfo.NoTimeout).
+/* 27.75 */            applyDefault(TimeoutInfo.fromDefaultConfiguration())
+/* 27.76 */            )
+/* 27.77 */            )
+/* 27.78 */        }()
+/* 27.79 */        
+/* 27.80 */        { =>
+/* 27.81 */            let testMultipartUploadTestFunc = { => testMultipartUpload();() }
+/* 27.82 */            addCase(
+/* 27.83 */            SimpleTestCase(
+/* 27.84 */            false,
+/* 27.85 */            "testMultipartUpload",
+/* 27.86 */            testMultipartUploadTestFunc,
+/* 27.87 */            timeout: TimeoutInfo.NoTimeout.
+/* 27.88 */            applyDefault(TimeoutInfo.NoTimeout).
+/* 27.89 */            applyDefault(TimeoutInfo.fromDefaultConfiguration())
+/* 27.90 */            )
+/* 27.91 */            )
+/* 27.92 */        }()
+/* 27.93 */        
+/* 27.94 */        { =>
+/* 27.95 */            let testAbortMultipartUploadTestFunc = { => testAbortMultipartUpload();() }
+/* 27.96 */            addCase(
+/* 27.97 */            SimpleTestCase(
+/* 27.98 */            false,
+/* 27.99 */            "testAbortMultipartUpload",
+/* 27.100 */            testAbortMultipartUploadTestFunc,
+/* 27.101 */            timeout: TimeoutInfo.NoTimeout.
+/* 27.102 */            applyDefault(TimeoutInfo.NoTimeout).
+/* 27.103 */            applyDefault(TimeoutInfo.fromDefaultConfiguration())
+/* 27.104 */            )
+/* 27.105 */            )
+/* 27.106 */        }()
+/* 27.107 */        
+/* 27.108 */        { =>
+/* 27.109 */            let testListPartsTestFunc = { => testListParts();() }
+/* 27.110 */            addCase(
+/* 27.111 */            SimpleTestCase(
+/* 27.112 */            false,
+/* 27.113 */            "testListParts",
+/* 27.114 */            testListPartsTestFunc,
+/* 27.115 */            timeout: TimeoutInfo.NoTimeout.
+/* 27.116 */            applyDefault(TimeoutInfo.NoTimeout).
+/* 27.117 */            applyDefault(TimeoutInfo.fromDefaultConfiguration())
+/* 27.118 */            )
+/* 27.119 */            )
+/* 27.120 */        }()
+/* 27.121 */        
+/* 27.122 */        { =>
+/* 27.123 */            let testListMultipartUploadsTestFunc = { => testListMultipartUploads();() }
+/* 27.124 */            addCase(
+/* 27.125 */            SimpleTestCase(
+/* 27.126 */            false,
+/* 27.127 */            "testListMultipartUploads",
+/* 27.128 */            testListMultipartUploadsTestFunc,
+/* 27.129 */            timeout: TimeoutInfo.NoTimeout.
+/* 27.130 */            applyDefault(TimeoutInfo.NoTimeout).
+/* 27.131 */            applyDefault(TimeoutInfo.fromDefaultConfiguration())
+/* 27.132 */            )
+/* 27.133 */            )
+/* 27.134 */        }()
+/* 27.135 */        
+/* 27.136 */        { =>
+/* 27.137 */            let setObjectExpiresTestFunc = { => setObjectExpires();() }
+/* 27.138 */            addCase(
+/* 27.139 */            SimpleTestCase(
+/* 27.140 */            false,
+/* 27.141 */            "setObjectExpires",
+/* 27.142 */            setObjectExpiresTestFunc,
+/* 27.143 */            timeout: TimeoutInfo.NoTimeout.
+/* 27.144 */            applyDefault(TimeoutInfo.NoTimeout).
+/* 27.145 */            applyDefault(TimeoutInfo.fromDefaultConfiguration())
+/* 27.146 */            )
+/* 27.147 */            )
+/* 27.148 */        }()
+/* 27.149 */        
+/* 27.150 */        { =>
+/* 27.151 */            let testAppendObjectTestFunc = { => testAppendObject();() }
+/* 27.152 */            addCase(
+/* 27.153 */            SimpleTestCase(
+/* 27.154 */            false,
+/* 27.155 */            "testAppendObject",
+/* 27.156 */            testAppendObjectTestFunc,
+/* 27.157 */            timeout: TimeoutInfo.NoTimeout.
+/* 27.158 */            applyDefault(TimeoutInfo.NoTimeout).
+/* 27.159 */            applyDefault(TimeoutInfo.fromDefaultConfiguration())
+/* 27.160 */            )
+/* 27.161 */            )
+/* 27.162 */        }()
+/* 27.163 */        
+/* 27.164 */        { =>
+/* 27.165 */            let testUploadFileResumeTestFunc = { => testUploadFileResume();() }
+/* 27.166 */            addCase(
+/* 27.167 */            SimpleTestCase(
+/* 27.168 */            false,
+/* 27.169 */            "testUploadFileResume",
+/* 27.170 */            testUploadFileResumeTestFunc,
+/* 27.171 */            timeout: TimeoutInfo.NoTimeout.
+/* 27.172 */            applyDefault(TimeoutInfo.NoTimeout).
+/* 27.173 */            applyDefault(TimeoutInfo.fromDefaultConfiguration())
+/* 27.174 */            )
+/* 27.175 */            )
+/* 27.176 */        }()
+/* 27.177 */        
+/* 27.178 */        { =>
+/* 27.179 */            let testCreatePostSignatureResponseTestFunc = { => testCreatePostSignatureResponse();() }
+/* 27.180 */            addCase(
+/* 27.181 */            SimpleTestCase(
+/* 27.182 */            false,
+/* 27.183 */            "testCreatePostSignatureResponse",
+/* 27.184 */            testCreatePostSignatureResponseTestFunc,
+/* 27.185 */            timeout: TimeoutInfo.NoTimeout.
+/* 27.186 */            applyDefault(TimeoutInfo.NoTimeout).
+/* 27.187 */            applyDefault(TimeoutInfo.fromDefaultConfiguration())
+/* 27.188 */            )
+/* 27.189 */            )
+/* 27.190 */        }()
+/* 27.191 */        return
+/* 27.192 */    }
+/* 27.193 */    private func classConfiguration(): unittest.Configuration {
+/* 27.194 */        let configuration =(unittest.defaultConfiguration()).clone()
+/* 27.195 */        
+/* 27.196 */        return configuration
+/* 27.197 */    }
+/* 27.198 */    @Attribute[TestCase_11]
+/* 27.199 */    public func putObjectByFile() {
+/* 27.200 */        var createBucketRequest = CreateBucketRequest("cn-east-3", "testputobject")
+/* 27.201 */        obsClient.createBucket(createBucketRequest)
+/* 27.202 */        var path = Path("src/obstest/ObsTestFile.txt")
+/* 27.203 */        var file = File(path, OpenOption.Open(true, false))
+/* 27.204 */        var putObjectRequest = PutObjectRequest()
+/* 27.205 */        putObjectRequest.setFile(file)
+/* 27.206 */        putObjectRequest.setFileName("ObsTestFile.txt")
+/* 27.207 */        putObjectRequest.setBucketName("testputobject")
+/* 27.208 */        putObjectRequest.setObjectKey("filePutTest1")
+/* 27.209 */        var obsfile = obsClient.putObject(putObjectRequest)
+/* 27.210 */        println(obsfile.getObjectUrl())
+/* 27.211 */    }
+/* 27.212 */    
+/* 27.213 */    @Attribute[TestCase_12]
+/* 27.214 */    public func putObjectByInput() {
+/* 27.215 */        var putObjectRequest = PutObjectRequest()
+/* 27.216 */        var str = "hello world  hello cangjie"
+/* 27.217 */        var byteStream = ByteArrayStream()
+/* 27.218 */        byteStream.write(str.toArray())
+/* 27.219 */        putObjectRequest.setInput(byteStream)
+/* 27.220 */        putObjectRequest.setBucketName("testputobject")
+/* 27.221 */        putObjectRequest.setObjectKey("PutTest2")
+/* 27.222 */        var obsfile = obsClient.putObject(putObjectRequest)
+/* 27.223 */        println(obsfile.getObjectUrl())
+/* 27.224 */    }
+/* 27.225 */    
+/* 27.226 */    @Attribute[TestCase_13]
+/* 27.227 */    public func putObjectSchedule() {
+/* 27.228 */        var putObjectRequest = PutObjectRequest()
+/* 27.229 */        putObjectRequest.setProgressListener(PutProgressListener())
+/* 27.230 */        var str = "hello world"
+/* 27.231 */        var byteStream = ByteArrayStream()
+/* 27.232 */        byteStream.write(str.toArray())
+/* 27.233 */        putObjectRequest.setInput(byteStream)
+/* 27.234 */        putObjectRequest.setBucketName("testputobject")
+/* 27.235 */        putObjectRequest.setObjectKey("hello1")
+/* 27.236 */        obsClient.putObject(putObjectRequest)
+/* 27.237 */    }
+/* 27.238 */    
+/* 27.239 */    @Attribute[TestCase_14]
+/* 27.240 */    public func creatdDirectory() {
+/* 27.241 */        var keySuffixWithSlash = "parent_directory/"
+/* 27.242 */        var request = PutObjectRequest()
+/* 27.243 */        var str = ""
+/* 27.244 */        var byteStream = ByteArrayStream()
+/* 27.245 */        byteStream.write(str.toArray())
+/* 27.246 */        request.setBucketName("testputobject")
+/* 27.247 */        request.setInput(byteStream)
+/* 27.248 */        request.setObjectKey(keySuffixWithSlash)
+/* 27.249 */        obsClient.putObject(request)
+/* 27.250 */        var requestObject = PutObjectRequest()
+/* 27.251 */        var strObject = "Hello OBS"
+/* 27.252 */        var byteStreamObject = ByteArrayStream()
+/* 27.253 */        byteStream.write(strObject.toArray())
+/* 27.254 */        requestObject.setBucketName("testputobject")
+/* 27.255 */        requestObject.setObjectKey(keySuffixWithSlash + "objectname")
+/* 27.256 */        requestObject.setInput(byteStreamObject)
+/* 27.257 */        obsClient.putObject(requestObject)
+/* 27.258 */        println("putObject successfully")
+/* 27.259 */    }
+/* 27.260 */    
+/* 27.261 */    @Attribute[TestCase_15]
+/* 27.262 */    public func setMetadata() {
+/* 27.263 */        var metadata = ObjectMetadata()
+/* 27.264 */        metadata.setContentLength(1024 * 1024)
+/* 27.265 */        var request = PutObjectRequest()
+/* 27.266 */        var str = "test cangjie"
+/* 27.267 */        var byteStream = ByteArrayStream()
+/* 27.268 */        byteStream.write(str.toArray())
+/* 27.269 */        request.setBucketName("testputobject")
+/* 27.270 */        request.setInput(byteStream)
+/* 27.271 */        request.setObjectKey("testkeyMeta")
+/* 27.272 */        request.setMetadata(metadata)
+/* 27.273 */        obsClient.putObject(request)
+/* 27.274 */        println("putObject successfully")
+/* 27.275 */    }
+/* 27.276 */    
+/* 27.277 */    @Attribute[TestCase_16]
+/* 27.278 */    public func testMultipartUpload() {
+/* 27.279 */        var request = InitiateMultipartUploadRequest("testputobject", "multpartTest.txt")
+/* 27.280 */        var result = obsClient.initiateMultipartUpload(request)
+/* 27.281 */        var uploadId = result.getUploadId()
+/* 27.282 */        var partEtags: ArrayList < PartEtag >= ArrayList < PartEtag >()
+/* 27.283 */        for(i in 0 .. 2) {
+/* 27.284 */            let partNumber = Int64(i + 1)
+/* 27.285 */            var uploadPartRequest = UploadPartRequest()
+/* 27.286 */            uploadPartRequest.setBucketName("testputobject")
+/* 27.287 */            uploadPartRequest.setObjectKey("multpartTest.txt")
+/* 27.288 */            uploadPartRequest.setUploadId(uploadId)
+/* 27.289 */            let data = ObsUtil.repeat("testMultipartUpload/testMultipartUpload/testMultipartUpload/testMultipartUpload/testMultipartUpload", 10100)
+/* 27.290 */            var input = ByteArrayStream()
+/* 27.291 */            input.write(data.toArray())
+/* 27.292 */            uploadPartRequest.setInput(input)
+/* 27.293 */            uploadPartRequest.setPartNumber(partNumber)
+/* 27.294 */            var uploadPartResult = obsClient.uploadPart(uploadPartRequest)
+/* 27.295 */            println("Part#" + partNumber.toString() + " done\n")
+/* 27.296 */            partEtags.append(PartEtag(uploadPartResult.getEtag(), uploadPartResult.getPartNumber()))
+/* 27.297 */        }
+/* 27.298 */        var completeMultipartUploadRequest = CompleteMultipartUploadRequest("testputobject", "multpartTest.txt", uploadId, partEtags)
+/* 27.299 */        var result1 = obsClient.completeMultipartUpload(completeMultipartUploadRequest)
+/* 27.300 */        result1.getBucketName()
+/* 27.301 */        result1.getObjectKey()
+/* 27.302 */        result1.getOriginalHeaders()
+/* 27.303 */        result1.getRequestId()
+/* 27.304 */        result1.getResponseHeaders()
+/* 27.305 */        result1.getStatusCode()
+/* 27.306 */        result1.getVersionId()
+/* 27.307 */        println("completeMultipartUpload successfully")
+/* 27.308 */    }
+/* 27.309 */    
+/* 27.310 */    @Attribute[TestCase_17]
+/* 27.311 */    public func testAbortMultipartUpload() {
+/* 27.312 */        var request = InitiateMultipartUploadRequest("testputobject", "AbortMultipart")
+/* 27.313 */        var result = obsClient.initiateMultipartUpload(request)
+/* 27.314 */        var uploadId = result.getUploadId()
+/* 27.315 */        var request1 = AbortMultipartUploadRequest("testputobject", "AbortMultipart", uploadId)
+/* 27.316 */        obsClient.abortMultipartUpload(request1)
+/* 27.317 */        println("AbortMultipartUpload successfully")
+/* 27.318 */    }
+/* 27.319 */    
+/* 27.320 */    @Attribute[TestCase_18]
+/* 27.321 */    public func testListParts() {
+/* 27.322 */        var request = InitiateMultipartUploadRequest("testputobject", "testListParts.txt")
+/* 27.323 */        var result = obsClient.initiateMultipartUpload(request)
+/* 27.324 */        var uploadId = result.getUploadId()
+/* 27.325 */        var partEtags: ArrayList < PartEtag >= ArrayList < PartEtag >()
+/* 27.326 */        for(i in 0 .. 2) {
+/* 27.327 */            let partNumber = Int64(i + 1)
+/* 27.328 */            var uploadPartRequest = UploadPartRequest()
+/* 27.329 */            uploadPartRequest.setBucketName("testputobject")
+/* 27.330 */            uploadPartRequest.setObjectKey("testListParts.txt")
+/* 27.331 */            uploadPartRequest.setUploadId(uploadId)
+/* 27.332 */            let data = ObsUtil.repeat("testListParts/testListParts/testListParts/testListParts/testListParts", 10100)
+/* 27.333 */            var input = ByteArrayStream()
+/* 27.334 */            input.write(data.toArray())
+/* 27.335 */            uploadPartRequest.setInput(input)
+/* 27.336 */            uploadPartRequest.setPartNumber(partNumber)
+/* 27.337 */            var uploadPartResult = obsClient.uploadPart(uploadPartRequest)
+/* 27.338 */            println("Part#" + partNumber.toString() + " done\n")
+/* 27.339 */            partEtags.append(PartEtag(uploadPartResult.getEtag(), uploadPartResult.getPartNumber()))
+/* 27.340 */        }
+/* 27.341 */        var request1 = ListPartsRequest("testputobject", "testListParts.txt")
+/* 27.342 */        request1.setUploadId(uploadId)
+/* 27.343 */        var result1 = obsClient.listParts(request1)
+/* 27.344 */        println(result1.getInitiator().getOrThrow().getId())
+/* 27.345 */        println(result1.getOwner().getOrThrow().getId())
+/* 27.346 */        for(part in result1.getMultipartList().getOrThrow()) {
+/* 27.347 */            println("PartNumber:" + part.getPartNumber().toString())
+/* 27.348 */            println("Size:" + part.getSize().toString())
+/* 27.349 */            println("Etag:" + part.getEtag())
+/* 27.350 */            println("LastModified:" + part.getLastModified().getOrThrow().toString())
+/* 27.351 */        }
+/* 27.352 */        println("listParts successfully")
+/* 27.353 */    }
+/* 27.354 */    
+/* 27.355 */    @Attribute[TestCase_19]
+/* 27.356 */    public func testListMultipartUploads() {
+/* 27.357 */        SpecialParamEnum.getCode("location")
+/* 27.358 */        SpecialParamEnum.getCode("storageinfo")
+/* 27.359 */        SpecialParamEnum.getCode("quota")
+/* 27.360 */        SpecialParamEnum.getCode("acl")
+/* 27.361 */        SpecialParamEnum.getCode("logging")
+/* 27.362 */        SpecialParamEnum.getCode("policy")
+/* 27.363 */        SpecialParamEnum.getCode("lifecycle")
+/* 27.364 */        SpecialParamEnum.getCode("website")
+/* 27.365 */        SpecialParamEnum.getCode("versioning")
+/* 27.366 */        SpecialParamEnum.getCode("requestPayment")
+/* 27.367 */        SpecialParamEnum.getCode("storagePolicy")
+/* 27.368 */        SpecialParamEnum.getCode("storageClass")
+/* 27.369 */        SpecialParamEnum.getCode("cors")
+/* 27.370 */        SpecialParamEnum.getCode("uploads")
+/* 27.371 */        SpecialParamEnum.getCode("versions")
+/* 27.372 */        SpecialParamEnum.getCode("delete")
+/* 27.373 */        SpecialParamEnum.getCode("restore")
+/* 27.374 */        SpecialParamEnum.getCode("tagging")
+/* 27.375 */        SpecialParamEnum.getCode("notification")
+/* 27.376 */        SpecialParamEnum.getCode("replication")
+/* 27.377 */        SpecialParamEnum.getCode("replication_progress")
+/* 27.378 */        SpecialParamEnum.getCode("ruleId")
+/* 27.379 */        SpecialParamEnum.getCode("append")
+/* 27.380 */        SpecialParamEnum.getCode("rename")
+/* 27.381 */        SpecialParamEnum.getCode("truncate")
+/* 27.382 */        SpecialParamEnum.getCode("modify")
+/* 27.383 */        SpecialParamEnum.getCode("fileinterface")
+/* 27.384 */        SpecialParamEnum.getCode("metadata")
+/* 27.385 */        SpecialParamEnum.getCode("encryption")
+/* 27.386 */        SpecialParamEnum.getCode("listcontentsummary")
+/* 27.387 */        SpecialParamEnum.getCode("multilistcontentsummary")
+/* 27.388 */        SpecialParamEnum.getCode("getcontentsummary")
+/* 27.389 */        SpecialParamEnum.getCode("accesslabel")
+/* 27.390 */        SpecialParamEnum.getCode("directcoldaccess")
+/* 27.391 */        SpecialParamEnum.getCode("obsbucketalias")
+/* 27.392 */        SpecialParamEnum.getCode("obsalias")
+/* 27.393 */        SpecialParamEnum.getCode("customdomain")
+/* 27.394 */        SpecialParamEnum.getCode("inventory")
+/* 27.395 */        SpecialParamEnum.getName(SpecialParamEnum.ACCESSLABEL)
+/* 27.396 */        SpecialParamEnum.getName(SpecialParamEnum.ACL)
+/* 27.397 */        SpecialParamEnum.getName(SpecialParamEnum.APPEND)
+/* 27.398 */        SpecialParamEnum.getName(SpecialParamEnum.CORS)
+/* 27.399 */        SpecialParamEnum.getName(SpecialParamEnum.CUSTOMDOMAIN)
+/* 27.400 */        SpecialParamEnum.getName(SpecialParamEnum.DELETE)
+/* 27.401 */        SpecialParamEnum.getName(SpecialParamEnum.DIRECTCOLDACCESS)
+/* 27.402 */        SpecialParamEnum.getName(SpecialParamEnum.ENCRYPTION)
+/* 27.403 */        SpecialParamEnum.getName(SpecialParamEnum.FILEINTERFACE)
+/* 27.404 */        SpecialParamEnum.getName(SpecialParamEnum.GETCONTENTSUMMARY)
+/* 27.405 */        SpecialParamEnum.getName(SpecialParamEnum.ID)
+/* 27.406 */        SpecialParamEnum.getName(SpecialParamEnum.INVENTORY)
+/* 27.407 */        SpecialParamEnum.getName(SpecialParamEnum.LIFECYCLE)
+/* 27.408 */        SpecialParamEnum.getName(SpecialParamEnum.LISTCONTENTSUMMARY)
+/* 27.409 */        SpecialParamEnum.getName(SpecialParamEnum.LISTCONTENTSUMMARYFS)
+/* 27.410 */        SpecialParamEnum.getName(SpecialParamEnum.LOCATION)
+/* 27.411 */        SpecialParamEnum.getName(SpecialParamEnum.LOGGING)
+/* 27.412 */        SpecialParamEnum.getName(SpecialParamEnum.METADATA)
+/* 27.413 */        SpecialParamEnum.getName(SpecialParamEnum.MODIFY)
+/* 27.414 */        SpecialParamEnum.getName(SpecialParamEnum.NOTIFICATION)
+/* 27.415 */        SpecialParamEnum.getName(SpecialParamEnum.OBSALIAS)
+/* 27.416 */        SpecialParamEnum.getName(SpecialParamEnum.OBSBUCKETALIAS)
+/* 27.417 */        SpecialParamEnum.getName(SpecialParamEnum.POLICY)
+/* 27.418 */        SpecialParamEnum.getName(SpecialParamEnum.QUOTA)
+/* 27.419 */        SpecialParamEnum.getName(SpecialParamEnum.RENAME)
+/* 27.420 */        SpecialParamEnum.getName(SpecialParamEnum.REPLICATION)
+/* 27.421 */        SpecialParamEnum.getName(SpecialParamEnum.STORAGEINFO)
+/* 27.422 */        SpecialParamEnum.getName(SpecialParamEnum.WEBSITE)
+/* 27.423 */        SpecialParamEnum.getName(SpecialParamEnum.VERSIONS)
+/* 27.424 */        SpecialParamEnum.getName(SpecialParamEnum.RESTORE)
+/* 27.425 */        SpecialParamEnum.getName(SpecialParamEnum.TAGGING)
+/* 27.426 */        SpecialParamEnum.getName(SpecialParamEnum.REPLICATION_PROGRESS)
+/* 27.427 */        SpecialParamEnum.getName(SpecialParamEnum.RULE_ID)
+/* 27.428 */        SpecialParamEnum.getName(SpecialParamEnum.TRUNCATE)
+/* 27.429 */        var request1 = InitiateMultipartUploadRequest("testputobject", "testListMultipartUploads")
+/* 27.430 */        obsClient.initiateMultipartUpload(request1)
+/* 27.431 */        var request = ListMultipartUploadsRequest("testputobject")
+/* 27.432 */        var result = obsClient.listMultipartUploads(request)
+/* 27.433 */        for(upload in result.getMultipartTaskList().getOrThrow()) {
+/* 27.434 */            println("UploadId:" + upload.getUploadId())
+/* 27.435 */            println("ObjectKey:" + upload.getObjectKey())
+/* 27.436 */            println("InitiatedDate:" + upload.getInitiatedDate().getOrThrow().toString())
+/* 27.437 */        }
+/* 27.438 */        println("ListMultipartUploads successfully")
+/* 27.439 */        result.getIsTruncated()
+/* 27.440 */        result.getCommonPrefixes()
+/* 27.441 */        result.getUploadIdMarker()
+/* 27.442 */        result.getNextKeyMarker()
+/* 27.443 */        result.getNextUploadIdMarker()
+/* 27.444 */        result.getBucketName()
+/* 27.445 */        result.getKeyMarker()
+/* 27.446 */        result.getMaxUploads()
+/* 27.447 */        result.getPrefix()
+/* 27.448 */    }
+/* 27.449 */    
+/* 27.450 */    @Attribute[TestCase_20]
+/* 27.451 */    public func setObjectExpires() {
+/* 27.452 */        var request = PutObjectRequest()
+/* 27.453 */        var str = "test cangjie"
+/* 27.454 */        var byteStream = ByteArrayStream()
+/* 27.455 */        byteStream.write(str.toArray())
+/* 27.456 */        request.setBucketName("testputobject")
+/* 27.457 */        request.setInput(byteStream)
+/* 27.458 */        request.setObjectKey("testkeyexpires")
+/* 27.459 */        request.setExpires(30)
+/* 27.460 */        obsClient.putObject(request)
+/* 27.461 */        println("putObject successfully")
+/* 27.462 */    }
+/* 27.463 */    
+/* 27.464 */    @Attribute[TestCase_21]
+/* 27.465 */    public func testAppendObject() {
+/* 27.466 */        var mu = MultipartUpload()
+/* 27.467 */        mu.getBucketName()
+/* 27.468 */        mu.getInitiator()
+/* 27.469 */        mu.getOwner()
+/* 27.470 */        mu.getObjectStorageClass()
+/* 27.471 */        var putobject = PutObjectResult("", "", "", "", "", HashMap < String, Any >(), 0)
+/* 27.472 */        putobject.getEtag()
+/* 27.473 */        putobject.getBucketName()
+/* 27.474 */        putobject.getCallbackResponseBody()
+/* 27.475 */        putobject.getObjectKey()
+/* 27.476 */        putobject.getObjectStorageClass()
+/* 27.477 */        putobject.getVersionId()
+/* 27.478 */        var bucketme = BucketMetadataInfoResult()
+/* 27.479 */        bucketme.getStorageClass()
+/* 27.480 */        bucketme.getLocation()
+/* 27.481 */        bucketme.getObsVersion()
+/* 27.482 */        bucketme.getAvailableZoneEnum()
+/* 27.483 */        var request = AppendObjectRequest()
+/* 27.484 */        request.setBucketName("testputobject")
+/* 27.485 */        request.setObjectKey("appendTest")
+/* 27.486 */        request.setPosition(0)
+/* 27.487 */        var input1 = ByteArrayStream()
+/* 27.488 */        input1.write("Hello OBS".toArray())
+/* 27.489 */        request.setInput(input1)
+/* 27.490 */        var result = obsClient.appendObject(request)
+/* 27.491 */        request.setPosition(result.getNextPosition())
+/* 27.492 */        var input2 = ByteArrayStream()
+/* 27.493 */        input2.write("Hello OBS Again".toArray())
+/* 27.494 */        request.setInput(input2)
+/* 27.495 */        result = obsClient.appendObject(request)
+/* 27.496 */        result.getBucketName()
+/* 27.497 */        result.getObjectKey()
+/* 27.498 */        result.getObjectStorageClass()
+/* 27.499 */        result.getObjectUrl()
+/* 27.500 */        println("appendObject successfully")
+/* 27.501 */        println("NextPosition:" + result.getNextPosition().toString())
+/* 27.502 */        println("Etag:" + result.getEtag())
+/* 27.503 */        var metadata = obsClient.getObjectMetadata(GetObjectMetadataRequest("testputobject", "appendTest"))
+/* 27.504 */        println("NextPosition from metadata:" + metadata.getNextPosition().toString())
+/* 27.505 */    }
+/* 27.506 */    
+/* 27.507 */    @Attribute[TestCase_22]
+/* 27.508 */    public func testUploadFileResume() {
+/* 27.509 */        var completeMultipartUploadTest = CompleteMultipartUploadRequest("")
+/* 27.510 */        var completeMultipartUploadTest1 = CompleteMultipartUploadRequest("", "", "", ArrayList < PartEtag >(), "")
+/* 27.511 */        completeMultipartUploadTest.setPartEtag(ArrayList < PartEtag >())
+/* 27.512 */        var completeMultipartUploadResultTest = CompleteMultipartUploadResult()
+/* 27.513 */        completeMultipartUploadResultTest.getEtag()
+/* 27.514 */        completeMultipartUploadResultTest.getLocation()
+/* 27.515 */        completeMultipartUploadResultTest.getObjectUrl()
+/* 27.516 */        completeMultipartUploadResultTest.setObjectKey("")
+/* 27.517 */        completeMultipartUploadResultTest.setEncodingType("")
+/* 27.518 */        completeMultipartUploadResultTest.getEncodingType()
+/* 27.519 */        completeMultipartUploadResultTest.getCallbackResponseBody()
+/* 27.520 */        AbortMultipartUploadRequest()
+/* 27.521 */        var bu = BucketStoragePolicyConfiguration()
+/* 27.522 */        bu.setBucketStorageClass(StorageClassEnum.COLD)
+/* 27.523 */        var buv = BucketVersioningConfiguration()
+/* 27.524 */        buv.getVersioningStatus()
+/* 27.525 */        buv.setVersioningStatus(VersioningStatusEnum.ENABLED)
+/* 27.526 */        DeleteInventoryConfigurationRequest("", "").setConfigurationId("")
+/* 27.527 */        DeleteObjectRequest()
+/* 27.528 */        DeleteObjectRequest("").setVersionId("")
+/* 27.529 */        var opload = UploadFileRequest("", "")
+/* 27.530 */        opload.getTaskNum()
+/* 27.531 */        opload.setObjectMetadata(ObjectMetadata())
+/* 27.532 */        opload.setEnableCheckSum(false)
+/* 27.533 */        opload.getProgressInterval()
+/* 27.534 */        opload.setProgressInterval(0)
+/* 27.535 */        opload.setEncodingType("")
+/* 27.536 */        var uploadpart = UploadPartRequest("", "")
+/* 27.537 */        uploadpart.setSseCHeader(SseCHeader())
+/* 27.538 */        uploadpart.setAttachMd5(false)
+/* 27.539 */        uploadpart.setContentMd5("")
+/* 27.540 */        uploadpart.isAutoClose()
+/* 27.541 */        uploadpart.setAutoClose(false)
+/* 27.542 */        uploadpart.setProgressInterval(0)
+/* 27.543 */        var createBucketRequest = CreateBucketRequest("cn-east-3", "testgetbucketstorage1")
+/* 27.544 */        createBucketRequest.setEpid("")
+/* 27.545 */        createBucketRequest.setBucketStorageClass(StorageClassEnum.COLD)
+/* 27.546 */        createBucketRequest.setAvailableZone(AvailableZoneEnum.MULTI_AZ)
+/* 27.547 */        createBucketRequest.setFusionAllowAlternative(ActionEnum.DEFAULT)
+/* 27.548 */        createBucketRequest.setFusionAllowAlternative(ActionEnum.FALSE)
+/* 27.549 */        var obsex = ObsException("")
+/* 27.550 */        obsex.getClassName()
+/* 27.551 */        var request: UploadFileRequest = UploadFileRequest("testputobject", "breakpoint.txt")
+/* 27.552 */        request.setUploadFile("src/obstest/breakpoint.txt")
+/* 27.553 */        request.setTaskNum(5)
+/* 27.554 */        request.setPartSize(10 * 1024)
+/* 27.555 */        request.setEnableCheckpoint(true)
+/* 27.556 */        var result: CompleteMultipartUploadResult = UploadResumableClient(obsClient).uploadFileResume(request)
+/* 27.557 */    }
+/* 27.558 */    
+/* 27.559 */    @Attribute[TestCase_23]
+/* 27.560 */    public func testCreatePostSignatureResponse() {
+/* 27.561 */        var request = PostSignatureRequest()
+/* 27.562 */        var formParams = HashMap < String, Any >()
+/* 27.563 */        formParams.put("x-obs-acl", "public-read")
+/* 27.564 */        formParams.put("content-type", "text/plain")
+/* 27.565 */        request.setFormParams(formParams)
+/* 27.566 */        request.setExpires(3600)
+/* 27.567 */        var response = obsClient.createPostSignatureResponse(request)
+/* 27.568 */        println("createPostSignature successfully")
+/* 27.569 */        println("Policy:" + response.getPolicy())
+/* 27.570 */        println("Signature:" + response.getSignature())
+/* 27.571 */    }
+/* 27.572 */    
+/* 27.573 */    init() {
+/* 27.574 */        name = "testPutObject"
+/* 27.575 */        info.name = "testPutObject"
+/* 27.576 */        isParallel_ = false
+/* 27.577 */    }
+/* 27.578 */}
+/* 27.579 */
+/* 27.580 */
+/* 27.581 */extend unittest.TestPackage {
+/* 27.582 */    @Attribute[TEST_REGISTER]
+/* 27.583 */    func registertestPutObject() {
+/* 27.584 */        add(testPutObject())
+/* 27.585 */    }
+/* 27.586 */}
+/* 27.587 */
+/* ===== End of the Emit ===== */

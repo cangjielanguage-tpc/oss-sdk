@@ -385,6 +385,8 @@ public class Mission {
                 LOGGER.error(e)
                 tr.getOrThrow().setFailed(true)
                 tr.getOrThrow().setException(e)
+            }finally{
+                mtx.unlock()
             }
         } else {
             tr.getOrThrow().setFailed(true)
