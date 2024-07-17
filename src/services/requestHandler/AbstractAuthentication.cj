@@ -282,6 +282,7 @@ public class AbstractAuthentication {
 
     public static func prepareRESTHeaderAclForOBSObject(bucketName: String, metadata: Map<String, String>,
         acl: AccessControlList): Bool {
+            LOGGER.info(bucketName)
         var restHeaderAclValue = ""
         var invalid = false
         if (refEq(acl, AccessControlList.REST_CANNED_PRIVATE)) {

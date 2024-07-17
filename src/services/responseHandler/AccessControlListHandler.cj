@@ -64,6 +64,8 @@ public class AccessControlListHandler <: SaxHandler {
     public func startElement(name: String, attrs: ArrayList<XmlAttr>): Unit {
         curTag = name
 
+        println(attrs)
+
         match (name) {
             case "AccessControlPolicy" => accessControlList = AccessControlList()
             case "Owner" =>
@@ -85,7 +87,7 @@ public class AccessControlListHandler <: SaxHandler {
             currentGrantee = GroupGrantee()
             currentGrantee.getOrThrow().setIdentifier(elementText)
         } else if (name == "DisplayName") {
-            if (currentGrantee is CanonicalGrantee) {
+            if (currentGrantee.isSome() && currentGrantee.getOrThrow() is CanonicalGrantee) {
                 var canonicalGrantee = currentGrantee as CanonicalGrantee
                 canonicalGrantee.getOrThrow().setDisplayName(elementText)
             }

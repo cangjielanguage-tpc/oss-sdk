@@ -2,12 +2,12 @@
   "packageInformation": {
     "httpclient4cj/httpclient4cj": {
       "moduleName": "httpclient4cj",
-      "fileNameHash": "-2669919436459395838",
-      "timeStamp": 1715674041,
+      "fileNameHash": "3294088639604618242",
+      "timeStamp": 1719985367,
       "buildFlag": true,
       "exeName": ""
     }
   },
-  "jsonHash": "-8182052947334664883",
+  "jsonHash": "-8840654124238161949",
   "moduleName": "httpclient4cj"
 }

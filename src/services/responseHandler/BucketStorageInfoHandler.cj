@@ -47,7 +47,7 @@ public class BucketStorageInfoHandler <: SaxHandler {
 
     public func startElement(name: String, attrs: ArrayList<XmlAttr>): Unit {
       
-
+  println(attrs)
         curTag = name
         if (name == "GetBucketStorageInfoResult") {
             storageInfo = BucketStorageInfo()

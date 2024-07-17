@@ -46,9 +46,7 @@ OBS的基本组成是桶和对象。
 
 华为云针对OBS提供的REST API进行了二次开发，为您提供了控制台、SDK和各类工具，方便您在不同的场景下轻松访问OBS桶以及桶中的对象。当然您也可以利用OBS提供的SDK和API，根据您业务的实际情况自行开发，以满足不同场景的海量数据存储诉求。
 
-![img](https://support.huaweicloud.com/productdesc-obs/zh-cn_image_0196886524.png)
-
-
+![](./doc/性能测试/1721121129724.jpg)
 
 ## 源码目录
 ```shell
@@ -110,6 +108,8 @@ cjpm build -V
 
 ### 功能示例
 
+示例详见[demo](./demo)
+
 #### 创建 桶
 ``` cangjie
 
@@ -122,7 +122,7 @@ main(): Int64 {
     var sk = "xxxxxxxxxxxxx"
     // 创建ObsClient实例
     var obsClient = ObsClient().creatObsClient(ak, sk, endPoint)
-    var createBucketRequest = CreateBucketRequest("cangjie4")
+    var createBucketRequest = CreateBucketRequest("cn-east-3", "cangjietest4")
     //设置桶访问权限
     createBucketRequest.setAcl(AccessControlList.REST_CANNED_PUBLIC_READ)
     //设置桶存储类型

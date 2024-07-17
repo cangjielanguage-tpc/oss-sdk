@@ -163,6 +163,7 @@ public class ListVersionsHandler <: SaxHandler {
 
     public func startElement(name: String, attrs: ArrayList<XmlAttr>) {
      
+       println(attrs)
 
           CacheOptionEnum .getCode("cache-with-performance")
           CacheOptionEnum .getName(CacheOptionEnum .PERFORMANCE)

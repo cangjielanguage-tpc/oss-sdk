@@ -32,7 +32,7 @@ import services.model.*
 public open class RestStorageService <: RestConnectionService {
     private static let LOGGER = SdkLoggerFactory.getLogger("RestStorageService")
 
-    private static var userHeaders: ThreadLocal<HashMap<String, String>> = ThreadLocal<HashMap<String, String>>()
+    //private static var userHeaders: ThreadLocal<HashMap<String, String>> = ThreadLocal<HashMap<String, String>>()
 
     protected static let CAN_USE_STANDARD_HTTP_HEADERS: ThreadLocal<Bool> = ThreadLocal<Bool>()
 
@@ -55,6 +55,8 @@ public open class RestStorageService <: RestConnectionService {
         metadataAndHeader: Map<String, String>,
         needEncode: Bool
     ): Map<String, String> {
+        LOGGER.info(bucketName)
+        println(CAN_USE_STANDARD_HTTP_HEADERS.get())
         var format: Map<String, String> = HashMap<String, String>()
 
         for ((k, v) in metadataAndHeader) {

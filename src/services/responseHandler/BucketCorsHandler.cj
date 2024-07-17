@@ -49,6 +49,7 @@ public class BucketCorsHandler <: SaxHandler {
     }
 
     public func startElement(name: String, attrs: ArrayList<XmlAttr>) {
+         println(attrs)
         if ("CORSRule" == name) {
             currentRule = BucketCorsRule()
         }

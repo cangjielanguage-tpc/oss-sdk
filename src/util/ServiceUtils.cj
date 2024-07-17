@@ -146,7 +146,7 @@ public class ServiceUtils {
         try {
             arr.write(bety)
             if (offset > 0) {
-                var skipByte: Int64 = arr.seek(SeekPosition.Begin(offset))
+                arr.seek(SeekPosition.Begin(offset))
             }
             var md5Instance = MD5()
             var buffer = Array<Byte>(16384, item: 0)
@@ -172,8 +172,10 @@ public class ServiceUtils {
             }
             var md: Array<Byte> = md5Instance.finish()
             var result: String = toHexString(md)
+            LOGGER.info(result)
             return md
-        } finally {
+        } catch (e:Exception) {
+            throw e
         }
     }
 

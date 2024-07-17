@@ -127,6 +127,7 @@ public class ListMultipartUploadsHandler <: SaxHandler {
     private var isInInitiator = false
 
     public func startElement(name: String, attrs: ArrayList<XmlAttr>): Unit {
+          println(attrs)
   
 
         curTag = name

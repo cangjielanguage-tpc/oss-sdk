@@ -44,6 +44,7 @@ public class InitiateMultipartUploadHandler <: SaxHandler {
     }
 
     public func startElement(name: String, attrs: ArrayList<XmlAttr>): Unit {
+          println(attrs)
         curTag = name
     }
     public func getInitiateMultipartUploadResult() {

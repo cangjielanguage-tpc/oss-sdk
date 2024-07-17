@@ -91,6 +91,7 @@ public class ListBucketsHandler <: SaxHandler {
     }
 
     public func startElement(name: String, attrs: ArrayList<XmlAttr>): Unit {
+          println(attrs)
         curTag = name
         if (name == "Bucket") {
             currentBucket = ObsBucket()

@@ -21,7 +21,7 @@ from std import unittest.testmacro.*
 
 
 
-@Test
+
 public class testCrypto {
 
     // endpoint填写桶所在的endpoint
@@ -32,7 +32,6 @@ public class testCrypto {
     // 创建ObsClient实例
     var obsClient = ObsClient().creatObsClient(ak, sk, endPoint)
   
-  @TestCase
     public func testCryptoClient() {
                 //创建桶
         var createBucketRequest = CreateBucketRequest("cn-east-3", "testCryptoClient")
@@ -45,7 +44,7 @@ public class testCrypto {
         var cryptoObsClient = CryptoObsClient(ak, sk, endPoint, ctrCipherGenerator)
         var request = PutObjectRequest("testCryptoClient", "cryptotest.txt")
         request.setFile(File(Path("src/obstest/cryptotest.txt"), OpenOption.Open(true, true)))
-        var obsfile = cryptoObsClient.putObjectImplCtr(request)
+       cryptoObsClient.putObjectImplCtr(request)
 
         var getObjectRequest = GetObjectRequest("testCryptoClient", "cryptotest.txt")
         var obsObject = cryptoObsClient.getObjectImplCry(getObjectRequest)

@@ -179,7 +179,6 @@ public class DownloadResumableClient {
         try {
             //创建一个文件用来复制
             var downloadFile = File(Path(downloadFilePath), OpenOption.Create(true))
-            var buffer = Array<UInt8>()
             tmpfile.copyTo(downloadFile)
         } catch (e: Exception) {
             throw Exception("renameTo  file failed")
@@ -361,7 +360,6 @@ public class Task {
 
         var output = Option<File>.None
         var content = Option<InputStream>.None
-        var progressContent = Option<InputStream>.None
 
         try {
             LOGGER.debug("start task : " + downloadPart.toString())

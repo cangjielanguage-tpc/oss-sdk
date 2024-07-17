@@ -328,6 +328,7 @@ public class ObsConvertor {
 
     public func transVersioningConfiguration(bucketName: String, status: String): String {
         try {
+            LOGGER.info(bucketName)
             return XmlElement("VersioningConfiguration", XmlElement("Status", status).toString()).toString()
         } catch (e: Exception) {
             throw Exception("Failed to build XML document for versioning")

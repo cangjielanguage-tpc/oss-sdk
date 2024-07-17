@@ -96,7 +96,7 @@ public class testGetObject {
         getObjectRequest.setProgressListener(PutProgressListener())
         getObjectRequest.setBucketName("testgetobject")
         getObjectRequest.setObjectKey("getobjectTest")
-        var obsobject = obsClient.getObject(getObjectRequest)
+         obsClient.getObject(getObjectRequest)
     }
 
     @TestCase

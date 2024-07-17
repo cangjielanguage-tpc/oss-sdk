@@ -25,8 +25,10 @@ package services.requestHandler
 public class AclHeaderConvertor <:  AbstractRequestConvertor{
 
 
+
      public static func prepareRESTHeaderAclForOBS(bucketName: String, metadata: Map<String, String>,
         acl: AccessControlList): Bool {
+            log.info(bucketName)
         var restHeaderAclValue = ""
         var invalid = false
         if (refEq(acl, AccessControlList.REST_CANNED_PRIVATE)) {

@@ -1,0 +1,13 @@
+{
+  "packageInformation": {
+    "demotest/default": {
+      "moduleName": "demotest",
+      "fileNameHash": "-1684361721669396903",
+      "timeStamp": 1721179344,
+      "buildFlag": true,
+      "exeName": "main"
+    }
+  },
+  "jsonHash": "-5795289096137128341",
+  "moduleName": "demotest"
+}

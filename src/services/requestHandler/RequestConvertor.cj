@@ -351,6 +351,7 @@ public class RequestConvertor <: AbstractRequestConvertor {
     }
 
     public func transSseKmsHeaders(kmsHeader: Option<SseKmsHeader>, headers: Map<String, String>, bucketName: String) {
+        LOGGER.info(bucketName)
         var seek = SseKmsHeader()
         seek.getKmsKeyId()
         seek.getProjectId()
@@ -433,6 +434,7 @@ public class RequestConvertor <: AbstractRequestConvertor {
         headers: HashMap<String, String>,
         objectMetadata: ObjectMetadata
     ) {
+        LOGGER.info(bucketName)
         selectAllowedHeader(headers, objectMetadata)
 
         if (!objectMetadata.getContentMd5().isEmpty()) {
@@ -620,7 +622,6 @@ public class RequestConvertor <: AbstractRequestConvertor {
             ObsUtil.changeFromObsConfiguration(endpointcj.getOrThrow())
         )
         var url = ObsUtil.addProtocol(hostName, true, "/" + request.getObjectKey())
-        var requestParameters: Map<String, String> = HashMap<String, String>()
 
         var body = RealRequestBody.create(Option<MediaType>.None, "")
 
@@ -651,7 +652,7 @@ public class RequestConvertor <: AbstractRequestConvertor {
                 var rendNum = 0
                 var isRead = true
                 //首次读取
-                var readFlag = true
+                var readFlag = false
                 var progressManager = Option<ProgressManager>.None
                 var progressInterval = 100 * 1024
                 if (request.getProgressInterval() > 0) {
@@ -782,7 +783,7 @@ public class RequestConvertor <: AbstractRequestConvertor {
                 var rendNum = 0
                 var isRead = true
                 //首次读取
-                var readFlag = true
+                var readFlag = false
                 var progressManager = Option<ProgressManager>.None
                 var progressInterval = 100 * 1024
                 if (request.getProgressInterval() > 0) {
@@ -988,9 +989,9 @@ public class RequestConvertor <: AbstractRequestConvertor {
                 //这个数组是给md5加密用的
                 var fileByte = request.getFile().getOrThrow().readToEnd()
                 //这段已经对文件进行了截取
-                var skipByte: Int64 = request.getFile().getOrThrow().seek(SeekPosition.Begin(offset))
+              request.getFile().getOrThrow().seek(SeekPosition.Begin(offset))
 
-                //LOGGER.info("Skip " + skipByte.toString() + " bytes offset : " + offset.toString())
+                
                 if (request.isAttachMd5() && request.getContentMd5().isEmpty()) {
                     headers.put(CommonHeaders.CONTENT_MD5,
                         toBase64String(ServiceUtils.computeMD5Hash(fileByte, partSize, offset)))

@@ -30,6 +30,7 @@ public class RestUtils {
     public static var LOGGER = SdkLoggerFactory.getLogger("RestUtils")
 
     public static func uriEncode(input: String, chineseOnly: Bool): String {
+          println(chineseOnly)
         var result: StringBuilder = StringBuilder()
         try {
           
