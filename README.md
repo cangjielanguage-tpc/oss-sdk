@@ -6,7 +6,7 @@
 
 
 ## 介绍
-对象存储服务软件开发工具包（OBS SDK，Object Storage Service Software Development Kit）是对OBS服务提供的REST API进行的封装，以简化用户的开发工作。用户直接调用OBS SDK提供的接口函数即可实现使用OBS服务业务能力的目的。
+对象存储服务软件开发工具包（OBS SDK，Object Storage Service Software Development Kit）是对OBS服务提供的REST API进行的封装，以简化用户的开发工作。由[普元信息技术股份有限公司](https://www.primeton.com/)开发实现并提供支持，用户直接调用OBS SDK提供的接口函数即可实现使用OBS服务业务能力的目的。
 
 ### 特性
 🚀 服务端加密,支持SSE-OBS,SM4服务端加密方式
