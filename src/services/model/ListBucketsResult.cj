@@ -20,10 +20,10 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package services.model
+package obs4cj. services.model
 
-from std import collection.*
-from std import core.*
+internal import std. collection.*
+internal import std. core.*
 
 public class ListBucketsResult <: HeaderResponse{
     public var buckets: Option<ArrayList<ObsBucket>>

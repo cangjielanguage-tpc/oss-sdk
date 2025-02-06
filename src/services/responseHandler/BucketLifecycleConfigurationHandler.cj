@@ -20,9 +20,9 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package services.responseHandler
+package obs4cj. services.responseHandler
 
-import util.*
+internal import obs4cj. util.*
 
 public class BucketLifecycleConfigurationHandler <: SaxHandler {
     private var curTag: String = ""

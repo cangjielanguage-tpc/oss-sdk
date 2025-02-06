@@ -20,16 +20,16 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package services.requestHandler
+package obs4cj. services.requestHandler
 
-import services.*
-import services.progress.*
-import services.model.*
-from httpclient4cj import httpclient4cj.*
-from std import collection.*
-from std import convert.*
-from encoding import url.*
-import util.*
+internal import obs4cj.services.*
+internal import obs4cj.services.progress.*
+internal import obs4cj.services.model.*
+internal import httpclient4cj.*
+internal import std. collection.*
+internal import std. convert.*
+  internal import encoding.url.*
+internal import obs4cj.util.*
 
 public open class AbstractRequestConvertor <: RestStorageService {
 

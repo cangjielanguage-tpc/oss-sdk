@@ -20,9 +20,9 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package services.progress
+package obs4cj. services.progress
 
-from std import time.*
+internal import std. time.*
 
 public class SimpleProgressManager <: ProgressManager {
     protected var transferredBytes: Int64

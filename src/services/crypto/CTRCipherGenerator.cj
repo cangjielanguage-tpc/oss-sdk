@@ -20,15 +20,15 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package services.crypto
+package obs4cj. services.crypto
 
-from crypto4cj import aescj.*
-from crypto4cj import utils.*
-from crypto4cj import symmetrycj.*
-from encoding import hex.*
-from std import collection.*
-from std import unicode.*
-from crypto import crypto.*
+internal import crypto4cj.aescj.*
+  internal import crypto4cj.utils.*
+  internal import crypto4cj.symmetrycj.*
+  internal import encoding.hex.*
+internal import std. collection.*
+internal import std. unicode.*
+  internal import crypto.crypto.*
 
 public class CTRCipherGenerator {
     public static let ENCRYPTED_ALGORITHM = "AES256-Ctr/iv_base64/NoPadding"

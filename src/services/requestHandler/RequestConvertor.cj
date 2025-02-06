@@ -20,16 +20,16 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package services.requestHandler
+package obs4cj. services.requestHandler
 
-import logger.*
-from crypto import crypto.*
-from crypto import digest.*
-from std import crypto.digest.*
-from std import io.*
-from encoding import hex.*
-from encoding import base64.*
-from std import time.*
+internal import obs4cj.logger.*
+  internal import crypto.crypto.*
+  internal import crypto.digest.*
+internal import std. crypto.digest.*
+internal import std. io.*
+  internal import encoding.hex.*
+  internal import encoding.base64.*
+internal import std. time.*
 
 public class RequestConvertor <: AbstractRequestConvertor {
      static let LOGGER = SdkLoggerFactory.getLogger("RequestConvertor")

@@ -20,11 +20,12 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package services.client
+package obs4cj.services.client
 
-from std import time.*
-from std import io.*
-import util.*
+internal import std.time.*
+internal import std.io.*
+internal import obs4cj.util.*
+internal import obs4cj.*
 
 public class DownloadResumableClient {
     private static let LOGGER = SdkLoggerFactory.getLogger("DownloadResumableClient")
@@ -35,8 +36,6 @@ public class DownloadResumableClient {
     }
 
     public func downloadFileResume(downloadFileRequest: DownloadFileRequest): DownloadFileResult {
-       
-
         var key = downloadFileRequest.getObjectKey()
 
         if (downloadFileRequest.getDownloadFile().isNone()) {

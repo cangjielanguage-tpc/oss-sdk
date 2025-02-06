@@ -20,11 +20,11 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package util
+package obs4cj. util
 
-from encoding import url.*
-import services.exception.*
-import logger.*
+  internal import encoding.url.*
+internal import obs4cj.services.exception.*
+internal import obs4cj.logger.*
 
 public class RestUtils {
     public static var LOGGER = SdkLoggerFactory.getLogger("RestUtils")

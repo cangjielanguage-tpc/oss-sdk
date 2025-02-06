@@ -20,14 +20,14 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package services.requestHandler
+package obs4cj. services.requestHandler
 
-import services.model.*
-from std import fs.*
-from std import core.*
-from crypto import digest.*
-from encoding import hex.*
-from std import crypto.digest.*
+internal import obs4cj. services.model.*
+internal import std. fs.*
+internal import std. core.*
+  internal import crypto.digest.*
+  internal import encoding.hex.*
+internal import std. crypto.digest.*
 
 public class AbstractAuthentication {
     static var LOGGER = SdkLoggerFactory.getLogger("AbstractAuthentication")

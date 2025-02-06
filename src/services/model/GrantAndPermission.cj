@@ -20,9 +20,9 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package services.model
+package obs4cj. services.model
 
-from std import core.*
+internal import std. core.*
 
 public class GrantAndPermission <: Hashable & Equatable<GrantAndPermission> {
     public var grantee: Option<GranteeInterface>

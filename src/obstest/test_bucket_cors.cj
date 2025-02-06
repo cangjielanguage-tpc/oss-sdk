@@ -20,8 +20,10 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package obstest
+package obs4cj.obstest
 
+import std.unittest.testmacro.*
+internal import std.unittest.*
 
 @Test
 public class testBucketCros {

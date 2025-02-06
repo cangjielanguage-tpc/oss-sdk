@@ -20,22 +20,22 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package util
+package  obs4cj. util
 
-from std import core.{Iterable, Iterator, CharExtension}
-from std import collection.{ArrayList, Map, HashMap, EquatableCollection, map, collectString, collectArrayList}
-from std import collection.concurrent.{ConcurrentHashMap}
-from std import sync.{AtomicUInt64}
-from std import time.{DateTime, FormatStyle, Duration, DurationExtension, TimeZone}
-from std import convert.*
-from std import io.{InputStream, OutputStream, ByteArrayStream, StringWriter, StringReader}
-from std import os.{getEnv}
-from std import unicode.UnicodeExtension
-from std import format.Formatter
-from std import crypto.digest.{Digest}
-from encoding import hex.{toHexString, fromHexString}
-from crypto import crypto.SecureRandom
-from crypto import digest.{MD5, SHA1, SHA256}
+internal import std. core.*
+internal import std. collection.{ArrayList, Map, HashMap, EquatableCollection, map, collectString, collectArrayList}
+internal import std. collection.concurrent.{ConcurrentHashMap}
+internal import std. sync.{AtomicUInt64}
+internal import std.time.*
+internal import std. convert.*
+internal import std. io.{InputStream, OutputStream, ByteArrayStream, StringWriter, StringReader}
+internal import std. os.{getEnv}
+internal import std. unicode.UnicodeExtension
+internal import std. format.Formatter
+internal import std. crypto.digest.{Digest}
+  internal import encoding. hex.{toHexString, fromHexString}
+  internal import crypto.crypto.SecureRandom
+  internal import crypto.digest.{MD5, SHA1, SHA256}
 
 /*
  *

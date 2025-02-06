@@ -20,9 +20,10 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package services.model
+package obs4cj. services.model
 
-from std import math.*
+internal import std. math.*
+internal import obs4cj.util.*
 
 public class DownloadFileRequest <: BaseObjectRequest {
     private var downloadFile = Option<String>.None
@@ -125,7 +126,7 @@ public class DownloadFileRequest <: BaseObjectRequest {
         if (taskNum < 1) {
             this.taskNum = 1
         } else {
-            this.taskNum = math.min(taskNum, 1000)
+            this.taskNum = min(taskNum, 1000)
         }
     }
 

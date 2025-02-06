@@ -20,9 +20,9 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package services
+package obs4cj. services
 
-from httpclient4cj import httpclient4cj.*
+  import httpclient4cj.*
 
 public open class RestConnectionService {
   
