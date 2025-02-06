@@ -20,16 +20,17 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package services.crypto
+package obs4cj. services.crypto
 
-import services.client.*
-import services.model.*
-import logger.*
-from std import core.*
-from std import fs.*
-from std import io.*
-from encoding import base64.*
-import util.*
+internal import obs4cj.services.client.*
+internal import obs4cj.*
+internal import obs4cj.services.model.*
+internal import obs4cj.logger.*
+internal import std. core.*
+internal import std. fs.*
+internal import std. io.*
+  internal import encoding.base64.*
+internal import obs4cj.util.*
 
 public class CryptoObsClient <: ObsClient {
     private static let LOGGER = SdkLoggerFactory.getLogger("CryptoObsClient")

@@ -20,7 +20,7 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package services.model
+package obs4cj. services.model
 
 public enum GroupGranteeEnum {
     ALL_USERS | AUTHENTICATED_USERS | LOG_DELIVERY

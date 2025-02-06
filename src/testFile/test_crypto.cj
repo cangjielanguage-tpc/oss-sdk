@@ -1,26 +1,20 @@
-package testFile
+package obs4cj.testFile
 
-from std import collection.*
-from std import time.*
-from std import io.*
-from std import fs.*
-from std import sync.*
-
-from std import unittest.*
-from crypto import crypto.*
-from encoding import url.*
-
-import services.crypto.*
-import services.client.*
-import services.model.*
-import util.*
-
-from std import unittest.*
-from std import unittest.testmacro.*
-
-
-
-
+import std.collection.*
+import std.time.*
+import std.io.*
+import std.fs.*
+import std.sync.*
+import std.unittest.*
+import crypto.crypto.*
+import encoding.url.*
+import obs4cj.services.crypto.*
+import obs4cj.services.client.*
+import obs4cj.services.model.*
+import obs4cj.util.*
+import std.unittest.*
+import std.unittest.testmacro.*
+internal import obs4cj.*
 
 public class testCrypto {
 

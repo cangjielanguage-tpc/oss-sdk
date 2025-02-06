@@ -20,21 +20,24 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package obstest
+package obs4cj.obstest
 
-from std import collection.*
-from std import time.*
-from std import io.*
-from std import sync.*
-from std import fs.*
-from encoding import url.*
-from crypto import crypto.*
-import util.*
-import services.*
-import services.client.*
-import services.model.*
-from std import unittest.*
-from std import unittest.testmacro.*
+internal import std.collection.*
+internal import std.time.*
+internal import std.io.*
+internal import std.sync.*
+internal import std.fs.*
+internal import encoding.url.*
+internal import crypto.crypto.*
+internal import obs4cj.util.*
+internal import obs4cj.services.*
+internal import obs4cj.services.client.*
+internal import obs4cj.services.model.*
+internal import std.unittest.*
+internal import encoding.xml.*
+internal import std.crypto.digest.*
+import std.unittest.testmacro.*
+import std.unittest.*
 
 @Test
 public class bucketTest {

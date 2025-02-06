@@ -20,12 +20,11 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package logger
+package obs4cj. logger
 
-from std import io.{InputStream, OutputStream, ByteArrayStream, StringWriter}
-from std import log.{SimpleLogger, LogLevel}
-from std import log.{Logger, SimpleLogger, LogLevel}
-from std import console.*
+import std.io.*
+import std. log.*
+import std. console.*
 
 public class SdkLoggerFactory {
     public static var DEFAULT_LOG_LEVEL: LogLevel = LogLevel.INFO

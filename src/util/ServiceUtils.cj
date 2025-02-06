@@ -20,16 +20,16 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package util
+package obs4cj. util
 
-from std import time.*
-from std import core.*
-from std import io.*
-from crypto import digest.*
-from encoding import base64.*
-from encoding import hex.*
-from std import fs.*
-import logger.*
+internal import std. time.*
+internal import std. core.*
+internal import std. io.*
+  internal import crypto.digest.*
+  internal import encoding.base64.*
+  internal import encoding.hex.*
+internal import std. fs.*
+internal import obs4cj.logger.*
 
 public class ServiceUtils {
     private static let LOGGER = SdkLoggerFactory.getLogger("ServiceUtils")

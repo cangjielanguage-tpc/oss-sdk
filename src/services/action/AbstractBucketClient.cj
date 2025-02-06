@@ -21,26 +21,31 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-package services.action
+package obs4cj.services.action
 
-from httpclient4cj import httpclient4cj.*
-from crypto import digest.*
-from std import convert.*
-from std import crypto.digest.*
-from std import time.*
-from std import collection.*
-from encoding import hex.*
-from encoding import xml.*
-import util.*
-import services.responseHandler.*
-import services.requestHandler.*
-import services.model.*
-import services.*
-import services.progress.*
-from std import io.*
-from std import core.*
-from encoding import base64.*
-import logger.*
+internal import httpclient4cj.*
+internal import crypto.digest.*
+
+internal import std.convert.*
+internal import std.time.*
+internal import std.collection.*
+internal import encoding.hex.*
+
+internal import encoding.xml.*
+
+internal import std.crypto.digest.*
+
+
+internal import obs4cj.util.*
+internal import obs4cj.services.responseHandler.*
+internal import obs4cj.services.requestHandler.*
+internal import obs4cj.services.model.*
+internal import obs4cj.services.*
+internal import obs4cj.services.progress.*
+internal import std.io.*
+internal import std.core.*
+internal import encoding.base64.*
+internal import obs4cj.logger.*
 
 public open class AbstractBucketClient <: AbstractRequestConvertor {
     var LOGGER = SdkLoggerFactory.getLogger("AbstractBucketClient")

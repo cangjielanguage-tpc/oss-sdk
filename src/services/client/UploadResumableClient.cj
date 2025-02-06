@@ -20,20 +20,20 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package services.client
+package obs4cj. services.client
 
-from serialization import serialization.*
-from std import math.*
-from std import core.*
-from std import collection.*
-from std import convert.*
-from encoding import json.*
-from encoding import base64.*
-from std import fs.*
-from std import io.SeekPosition
-import services.exception.*
-import logger.*
-from std import sync.*
+  internal import serialization.serialization.*
+internal import std. math.*
+internal import std. core.*
+internal import std. collection.*
+internal import std. convert.*
+  internal import encoding.json.*
+  internal import encoding.base64.*
+internal import std. fs.*
+internal import std. io.SeekPosition
+internal import obs4cj. services.exception.*
+internal import obs4cj. logger.*
+internal import std. sync.*
 
 public class UploadResumableClient {
     var LOGGER = SdkLoggerFactory.getLogger("UploadResumableClient")
@@ -385,6 +385,8 @@ public class Mission {
                 LOGGER.error(e)
                 tr.getOrThrow().setFailed(true)
                 tr.getOrThrow().setException(e)
+            }finally{
+                mtx.unlock()
             }
         } else {
             tr.getOrThrow().setFailed(true)

@@ -20,12 +20,13 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package services.responseHandler
+package obs4cj. services.responseHandler
 
-from encoding import xml.*
-from std import collection.*
-from std import core.*
-import services.model.*
+internal import std. collection.*
+internal import std. core.*
+internal import obs4cj.services.model.*
+
+internal import encoding.xml.*
 
 public class AccessControlListHandler <: SaxHandler {
     private var curTag: String

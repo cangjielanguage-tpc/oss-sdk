@@ -20,10 +20,11 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package obstest
+package obs4cj.obstest
 
-import util.*
- import services.client.*
+internal import obs4cj.util.*
+internal import obs4cj.services.client.*
+internal import obs4cj.*
 
 let config = loadConfig()
 public let ak = config["ak"]
@@ -44,4 +45,4 @@ public func loadConfig(): HashMap<String, String> {
     return config
 }
 
-let obsClient = ObsClient().creatObsClient(ak,sk,endPoint)
+ public let obsClient = ObsClient().creatObsClient(ak,sk,endPoint)

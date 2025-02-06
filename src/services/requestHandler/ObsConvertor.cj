@@ -20,11 +20,14 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package services.requestHandler
+package obs4cj. services.requestHandler
 
-from encoding import xml.*
-from encoding import url.*
-from std import core.*
+ 
+  internal import encoding.url.*
+  internal import encoding.xml.*
+internal import std.core.*
+
+
 
 public class ObsConvertor {
 

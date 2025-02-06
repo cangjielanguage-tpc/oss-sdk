@@ -20,14 +20,15 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package services
+package obs4cj. services
 
 
-from std import core.*
-from std import collection.*
-import logger.*
-import util.*
-import services.model.*
+internal import std. core.*
+internal import std. collection.*
+internal import obs4cj.logger.*
+internal import obs4cj.util.*
+internal import obs4cj.services.model.*
+import httpclient4cj.*
 
 public open class RestStorageService <: RestConnectionService {
     private static let LOGGER = SdkLoggerFactory.getLogger("RestStorageService")

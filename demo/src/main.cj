@@ -1,9 +1,10 @@
-from std import fs.*
-from obs4cj import services.model.*
-from obs4cj import services.client.*
-from obs4cj import util.*
-from std import collection.*
-from std import io.*
+  internal import std.fs.*
+  internal import obs4cj.services.model.*
+  internal import obs4cj.*
+  internal import obs4cj.services.client.*
+  internal import obs4cj.util.*
+  internal import std.collection.*
+  internal import std.io.*
 
 main(): Int64 {
     createBucket()

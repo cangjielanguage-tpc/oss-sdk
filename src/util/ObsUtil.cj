@@ -20,17 +20,17 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package util
+package obs4cj. util
 
-from std import time.*
-from crypto import digest.*
-from encoding import hex.*
-from std import crypto.digest.*
-from encoding import base64.*
-from std import collection.*
-from std import convert.*
-from httpclient4cj import httpclient4cj.*
-from std import core.*
+internal import std. time.*
+  internal import crypto.digest.*
+  internal import encoding.hex.*
+internal import std. crypto.digest.*
+  internal import encoding.base64.*
+internal import std. collection.*
+internal import std. convert.*
+  internal import httpclient4cj.*
+internal import std. core.*
 
 public class ObsUtil {
     public static func getNowTime(): String {
