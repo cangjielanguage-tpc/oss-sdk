@@ -1,13 +1,14 @@
-  internal import std.fs.*
-  internal import obs4cj.services.model.*
-  internal import obs4cj.*
-  internal import obs4cj.services.client.*
-  internal import obs4cj.util.*
-  internal import std.collection.*
-  internal import std.io.*
+package demotest
+
+internal import std.fs.*
+import obs4cj.services.client.*
+import obs4cj.*
+import obs4cj.util.*
+internal import std.collection.*
+internal import std.io.*
+import xml_ffi.*
 
 main(): Int64 {
-    createBucket()
     println("hello world")
     return 0
 }
@@ -16,19 +17,19 @@ public func createBucket() {
     // endpoint填写桶所在的endpoint
     var endPoint = "https://obs.cn-east-3.myhuaweicloud.com"
     // 您可以登录访问管理控制台获取访问密钥AK/SK
-    var ak = "xxxxxxxxxxxxxxxxxxxxxxxxx"
-    var sk = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    var ak = "xxxxxxxxx"
+    var sk = "xxxxxxxxxxxxx"
     // 创建ObsClient实例
     var obsClient = ObsClient().creatObsClient(ak, sk, endPoint)
-    var createBucketRequest = CreateBucketRequest("cn-east-3", "cangjietest4444")
+    var createBucketRequest = CreateBucketRequest("cn-east-3", "cangjie66666666666")
     println("11111")
     //设置桶访问权限
     createBucketRequest.setAcl(AccessControlList.REST_CANNED_PUBLIC_READ)
     //设置桶存储类型
     createBucketRequest.setStorageClass(StorageClassEnum.COLD)
     //创建桶
-   var  ret =  obsClient.createBucket(createBucketRequest)
-   println(ret.getBucketName())
+    var ret = obsClient.createBucket(createBucketRequest)
+    println(ret.getBucketName())
 }
 
 public func setObjectMetadata() {
@@ -62,7 +63,7 @@ public func putObject() {
     // 创建ObsClient实例
     var obsClient = ObsClient().creatObsClient(ak, sk, endPoint)
     var putObjectRequest = PutObjectRequest()
-    var str = "hello world"
+    var str = "hello world 66666666666666"
     var byteStream = ByteArrayStream()
     byteStream.write(str.toArray())
     //流上传
@@ -85,8 +86,8 @@ public func getObject() {
     //设置范围
     getObjectRequest.rangeStart = 0
     getObjectRequest.rangeEnd = 10
-    getObjectRequest.setBucketName("cangjie12")
-    getObjectRequest.setObjectKey("Obstestkey1")
+    getObjectRequest.setBucketName("cangjie4")
+    getObjectRequest.setObjectKey("hello11")
     var obsobject = obsClient.getObject(getObjectRequest)
     var input = obsobject.getInputStream().getOrThrow()
     let output = ByteArrayStream()

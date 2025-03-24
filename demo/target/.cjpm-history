@@ -1,10 +1,10 @@
 {
   "resolves": [
     {
-      "moduleName": "demotest",
+      "rootPackageName": "demotest",
       "modulePath": ".",
-      "packagePath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\demo\\src",
-      "fullName": "demotest/default",
+      "packagePath": "D:\\gitcode\\oss-sdk\\demo\\src",
+      "fullName": "demotest",
       "isMacroPackage": false,
       "output-type": "executable",
       "compile-option": "",
@@ -13,190 +13,426 @@
       "link-option": "",
       "native-link-option": "",
       "requires": [
-        "obs4cj/services.client",
-        "obs4cj/services.model",
-        "obs4cj/util"
+        "obs4cj",
+        "obs4cj.services.client",
+        "obs4cj.util",
+        "xml_ffi"
       ],
       "c_libs": {},
-      "isTestPkg": false
+      "isTestPkg": false,
+      "accessLevel": "public"
     }
   ],
   "binDeps": {
     "demotest": {
       "package-requires": {
-        "obs4cj/logger": {
+        "obs4cj.logger": {
           "isMacroPackage": false,
           "requires": [],
-          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
-          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
-          "libName": "obs4cj_logger"
+          "cjPath": "D:\\gitcode\\oss-sdk\\target\\release",
+          "libPath": "D:\\gitcode\\oss-sdk\\target\\release\\obs4cj",
+          "libName": "obs4cj.logger"
         },
-        "obs4cj/util": {
+        "obs4cj.services.model": {
           "isMacroPackage": false,
           "requires": [
-            "httpclient4cj/httpclient4cj",
-            "obs4cj/logger",
-            "obs4cj/services.exception"
+            "obs4cj.util"
           ],
-          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
-          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
-          "libName": "obs4cj_util"
+          "cjPath": "D:\\gitcode\\oss-sdk\\target\\release",
+          "libPath": "D:\\gitcode\\oss-sdk\\target\\release\\obs4cj",
+          "libName": "obs4cj.services.model"
         },
-        "obs4cj/services.exception": {
+        "obs4cj.services.exception": {
           "isMacroPackage": false,
           "requires": [],
-          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
-          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
-          "libName": "obs4cj_services.exception"
+          "cjPath": "D:\\gitcode\\oss-sdk\\target\\release",
+          "libPath": "D:\\gitcode\\oss-sdk\\target\\release\\obs4cj",
+          "libName": "obs4cj.services.exception"
         },
-        "obs4cj/services.action": {
+        "obs4cj": {
           "isMacroPackage": false,
           "requires": [
-            "httpclient4cj/httpclient4cj",
-            "obs4cj/logger",
-            "obs4cj/services",
-            "obs4cj/services.model",
-            "obs4cj/services.progress",
-            "obs4cj/services.requestHandler",
-            "obs4cj/services.responseHandler",
-            "obs4cj/util"
+            "obs4cj.services",
+            "obs4cj.services.action",
+            "obs4cj.services.model"
           ],
-          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
-          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
-          "libName": "obs4cj_services.action"
+          "cjPath": "D:\\gitcode\\oss-sdk\\target\\release",
+          "libPath": "D:\\gitcode\\oss-sdk\\target\\release\\obs4cj",
+          "libName": "obs4cj"
         },
-        "obs4cj/services.client": {
+        "obs4cj.testFile": {
           "isMacroPackage": false,
           "requires": [
-            "obs4cj/logger",
-            "obs4cj/services",
-            "obs4cj/services.action",
-            "obs4cj/services.exception",
-            "obs4cj/services.model",
-            "obs4cj/util"
+            "obs4cj",
+            "obs4cj.services.client",
+            "obs4cj.services.crypto",
+            "obs4cj.services.model",
+            "obs4cj.util"
           ],
-          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
-          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
-          "libName": "obs4cj_services.client"
+          "cjPath": "D:\\gitcode\\oss-sdk\\target\\release",
+          "libPath": "D:\\gitcode\\oss-sdk\\target\\release\\obs4cj",
+          "libName": "obs4cj.testFile"
         },
-        "obs4cj/services.progress": {
-          "isMacroPackage": false,
-          "requires": [
-            "obs4cj/services.model"
-          ],
-          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
-          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
-          "libName": "obs4cj_services.progress"
-        },
-        "obs4cj/services.responseHandler": {
-          "isMacroPackage": false,
-          "requires": [
-            "obs4cj/logger",
-            "obs4cj/services.model",
-            "obs4cj/util"
-          ],
-          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
-          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
-          "libName": "obs4cj_services.responseHandler"
-        },
-        "obs4cj/services.crypto": {
-          "isMacroPackage": false,
-          "requires": [
-            "crypto4cj/aescj",
-            "crypto4cj/symmetrycj",
-            "crypto4cj/utils",
-            "obs4cj/logger",
-            "obs4cj/services.client",
-            "obs4cj/services.model",
-            "obs4cj/util"
-          ],
-          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
-          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
-          "libName": "obs4cj_services.crypto"
-        },
-        "obs4cj/testFile": {
-          "isMacroPackage": false,
-          "requires": [
-            "obs4cj/services.client",
-            "obs4cj/services.crypto",
-            "obs4cj/services.model",
-            "obs4cj/util"
-          ],
-          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
-          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
-          "libName": "obs4cj_testFile"
-        },
-        "obs4cj/services": {
-          "isMacroPackage": false,
-          "requires": [
-            "httpclient4cj/httpclient4cj",
-            "obs4cj/logger",
-            "obs4cj/services.model",
-            "obs4cj/util"
-          ],
-          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
-          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
-          "libName": "obs4cj_services"
-        },
-        "obs4cj/obstest": {
-          "isMacroPackage": false,
-          "requires": [
-            "obs4cj/services",
-            "obs4cj/services.client",
-            "obs4cj/services.exception",
-            "obs4cj/services.model",
-            "obs4cj/util"
-          ],
-          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
-          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
-          "libName": "obs4cj_obstest"
-        },
-        "obs4cj/services.model": {
-          "isMacroPackage": false,
-          "requires": [
-            "obs4cj/util"
-          ],
-          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
-          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
-          "libName": "obs4cj_services.model"
-        },
-        "httpclient4cj/httpclient4cj": {
+        "xml_ffi": {
           "isMacroPackage": false,
           "requires": [],
-          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\lib",
-          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\lib\\httpclient4cj",
-          "libName": "httpclient4cj_httpclient4cj"
+          "cjPath": "D:\\gitcode\\oss-sdk\\lib",
+          "libPath": "D:\\gitcode\\oss-sdk\\lib\\xml_ffi",
+          "libName": "xml_ffi"
         },
-        "obs4cj/services.requestHandler": {
+        "obs4cj.services.progress": {
           "isMacroPackage": false,
           "requires": [
-            "httpclient4cj/httpclient4cj",
-            "obs4cj/logger",
-            "obs4cj/services",
-            "obs4cj/services.model",
-            "obs4cj/services.progress",
-            "obs4cj/util"
+            "obs4cj.services.model"
           ],
-          "cjPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release",
-          "libPath": "D:\\cangjie\\CANGJIE\\obs-client-cj\\target\\release\\obs4cj",
-          "libName": "obs4cj_services.requestHandler"
+          "cjPath": "D:\\gitcode\\oss-sdk\\target\\release",
+          "libPath": "D:\\gitcode\\oss-sdk\\target\\release\\obs4cj",
+          "libName": "obs4cj.services.progress"
+        },
+        "obs4cj.services.requestHandler": {
+          "isMacroPackage": false,
+          "requires": [
+            "httpclient4cj",
+            "obs4cj.logger",
+            "obs4cj.services",
+            "obs4cj.services.model",
+            "obs4cj.services.progress",
+            "obs4cj.util",
+            "xml_ffi"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\target\\release",
+          "libPath": "D:\\gitcode\\oss-sdk\\target\\release\\obs4cj",
+          "libName": "obs4cj.services.requestHandler"
+        },
+        "obs4cj.util": {
+          "isMacroPackage": false,
+          "requires": [
+            "httpclient4cj",
+            "obs4cj.logger",
+            "obs4cj.services.exception"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\target\\release",
+          "libPath": "D:\\gitcode\\oss-sdk\\target\\release\\obs4cj",
+          "libName": "obs4cj.util"
+        },
+        "obs4cj.services.action": {
+          "isMacroPackage": false,
+          "requires": [
+            "httpclient4cj",
+            "obs4cj.logger",
+            "obs4cj.services",
+            "obs4cj.services.model",
+            "obs4cj.services.progress",
+            "obs4cj.services.requestHandler",
+            "obs4cj.services.responseHandler",
+            "obs4cj.util",
+            "xml_ffi"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\target\\release",
+          "libPath": "D:\\gitcode\\oss-sdk\\target\\release\\obs4cj",
+          "libName": "obs4cj.services.action"
+        },
+        "obs4cj.services.crypto": {
+          "isMacroPackage": false,
+          "requires": [
+            "crypto4cj.aescj",
+            "crypto4cj.symmetrycj",
+            "crypto4cj.utils",
+            "obs4cj",
+            "obs4cj.logger",
+            "obs4cj.services.client",
+            "obs4cj.services.model",
+            "obs4cj.util"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\target\\release",
+          "libPath": "D:\\gitcode\\oss-sdk\\target\\release\\obs4cj",
+          "libName": "obs4cj.services.crypto"
+        },
+        "obs4cj.services.responseHandler": {
+          "isMacroPackage": false,
+          "requires": [
+            "obs4cj.logger",
+            "obs4cj.services.model",
+            "obs4cj.util",
+            "xml_ffi"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\target\\release",
+          "libPath": "D:\\gitcode\\oss-sdk\\target\\release\\obs4cj",
+          "libName": "obs4cj.services.responseHandler"
+        },
+        "obs4cj.services": {
+          "isMacroPackage": false,
+          "requires": [
+            "httpclient4cj",
+            "obs4cj.logger",
+            "obs4cj.services.model",
+            "obs4cj.util"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\target\\release",
+          "libPath": "D:\\gitcode\\oss-sdk\\target\\release\\obs4cj",
+          "libName": "obs4cj.services"
+        },
+        "obs4cj.services.client": {
+          "isMacroPackage": false,
+          "requires": [
+            "obs4cj",
+            "obs4cj.logger",
+            "obs4cj.services.exception",
+            "obs4cj.util"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\target\\release",
+          "libPath": "D:\\gitcode\\oss-sdk\\target\\release\\obs4cj",
+          "libName": "obs4cj.services.client"
+        },
+        "httpclient4cj": {
+          "isMacroPackage": false,
+          "requires": [],
+          "cjPath": "D:\\gitcode\\oss-sdk\\lib",
+          "libPath": "D:\\gitcode\\oss-sdk\\lib\\httpclient4cj",
+          "libName": "httpclient4cj"
+        },
+        "obs4cj.obstest": {
+          "isMacroPackage": false,
+          "requires": [
+            "obs4cj",
+            "obs4cj.services",
+            "obs4cj.services.client",
+            "obs4cj.services.exception",
+            "obs4cj.services.model",
+            "obs4cj.util",
+            "xml_ffi"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\target\\release",
+          "libPath": "D:\\gitcode\\oss-sdk\\target\\release\\obs4cj",
+          "libName": "obs4cj.obstest"
+        },
+        "crypto4cj.hmaccj": {
+          "isMacroPackage": false,
+          "requires": [
+            "crypto4cj.utils"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\lib",
+          "libPath": "D:\\gitcode\\oss-sdk\\lib\\crypto4cj",
+          "libName": "crypto4cj.hmaccj"
+        },
+        "crypto4cj.rc4cj": {
+          "isMacroPackage": false,
+          "requires": [
+            "crypto4cj.utils"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\lib",
+          "libPath": "D:\\gitcode\\oss-sdk\\lib\\crypto4cj",
+          "libName": "crypto4cj.rc4cj"
+        },
+        "crypto4cj.sha1cj": {
+          "isMacroPackage": false,
+          "requires": [
+            "crypto4cj.utils"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\lib",
+          "libPath": "D:\\gitcode\\oss-sdk\\lib\\crypto4cj",
+          "libName": "crypto4cj.sha1cj"
+        },
+        "crypto4cj.digestcj": {
+          "isMacroPackage": false,
+          "requires": [
+            "crypto4cj.utils"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\lib",
+          "libPath": "D:\\gitcode\\oss-sdk\\lib\\crypto4cj",
+          "libName": "crypto4cj.digestcj"
+        },
+        "crypto4cj.dhcj": {
+          "isMacroPackage": false,
+          "requires": [
+            "crypto4cj.bignumcj",
+            "crypto4cj.rsacj",
+            "crypto4cj.utils"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\lib",
+          "libPath": "D:\\gitcode\\oss-sdk\\lib\\crypto4cj",
+          "libName": "crypto4cj.dhcj"
+        },
+        "crypto4cj.pbkdf2cj": {
+          "isMacroPackage": false,
+          "requires": [
+            "crypto4cj.digestcj",
+            "crypto4cj.utils"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\lib",
+          "libPath": "D:\\gitcode\\oss-sdk\\lib\\crypto4cj",
+          "libName": "crypto4cj.pbkdf2cj"
+        },
+        "crypto4cj.sha256cj": {
+          "isMacroPackage": false,
+          "requires": [
+            "crypto4cj.sha224cj",
+            "crypto4cj.utils"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\lib",
+          "libPath": "D:\\gitcode\\oss-sdk\\lib\\crypto4cj",
+          "libName": "crypto4cj.sha256cj"
+        },
+        "crypto4cj.md5cj": {
+          "isMacroPackage": false,
+          "requires": [
+            "crypto4cj.utils"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\lib",
+          "libPath": "D:\\gitcode\\oss-sdk\\lib\\crypto4cj",
+          "libName": "crypto4cj.md5cj"
+        },
+        "crypto4cj.dsacj": {
+          "isMacroPackage": false,
+          "requires": [
+            "crypto4cj.rsacj",
+            "crypto4cj.utils"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\lib",
+          "libPath": "D:\\gitcode\\oss-sdk\\lib\\crypto4cj",
+          "libName": "crypto4cj.dsacj"
+        },
+        "crypto4cj.bignumcj": {
+          "isMacroPackage": false,
+          "requires": [
+            "crypto4cj.utils"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\lib",
+          "libPath": "D:\\gitcode\\oss-sdk\\lib\\crypto4cj",
+          "libName": "crypto4cj.bignumcj"
+        },
+        "crypto4cj.aescj": {
+          "isMacroPackage": false,
+          "requires": [
+            "crypto4cj.utils"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\lib",
+          "libPath": "D:\\gitcode\\oss-sdk\\lib\\crypto4cj",
+          "libName": "crypto4cj.aescj"
+        },
+        "crypto4cj": {
+          "isMacroPackage": false,
+          "requires": [],
+          "cjPath": "D:\\gitcode\\oss-sdk\\lib",
+          "libPath": "D:\\gitcode\\oss-sdk\\lib\\crypto4cj",
+          "libName": "crypto4cj"
+        },
+        "crypto4cj.rsacj": {
+          "isMacroPackage": false,
+          "requires": [
+            "crypto4cj.bignumcj",
+            "crypto4cj.digestcj",
+            "crypto4cj.symmetrycj",
+            "crypto4cj.utils"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\lib",
+          "libPath": "D:\\gitcode\\oss-sdk\\lib\\crypto4cj",
+          "libName": "crypto4cj.rsacj"
+        },
+        "crypto4cj.rc2cj": {
+          "isMacroPackage": false,
+          "requires": [
+            "crypto4cj.utils"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\lib",
+          "libPath": "D:\\gitcode\\oss-sdk\\lib\\crypto4cj",
+          "libName": "crypto4cj.rc2cj"
+        },
+        "crypto4cj.sha224cj": {
+          "isMacroPackage": false,
+          "requires": [
+            "crypto4cj.utils"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\lib",
+          "libPath": "D:\\gitcode\\oss-sdk\\lib\\crypto4cj",
+          "libName": "crypto4cj.sha224cj"
+        },
+        "crypto4cj.eccj": {
+          "isMacroPackage": false,
+          "requires": [
+            "crypto4cj.bignumcj",
+            "crypto4cj.digestcj",
+            "crypto4cj.rsacj",
+            "crypto4cj.symmetrycj",
+            "crypto4cj.utils"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\lib",
+          "libPath": "D:\\gitcode\\oss-sdk\\lib\\crypto4cj",
+          "libName": "crypto4cj.eccj"
+        },
+        "crypto4cj.sha512cj": {
+          "isMacroPackage": false,
+          "requires": [
+            "crypto4cj.sha384cj",
+            "crypto4cj.utils"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\lib",
+          "libPath": "D:\\gitcode\\oss-sdk\\lib\\crypto4cj",
+          "libName": "crypto4cj.sha512cj"
+        },
+        "crypto4cj.symmetrycj": {
+          "isMacroPackage": false,
+          "requires": [
+            "crypto4cj.utils"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\lib",
+          "libPath": "D:\\gitcode\\oss-sdk\\lib\\crypto4cj",
+          "libName": "crypto4cj.symmetrycj"
+        },
+        "crypto4cj.utils": {
+          "isMacroPackage": false,
+          "requires": [],
+          "cjPath": "D:\\gitcode\\oss-sdk\\lib",
+          "libPath": "D:\\gitcode\\oss-sdk\\lib\\crypto4cj",
+          "libName": "crypto4cj.utils"
+        },
+        "crypto4cj.sha384cj": {
+          "isMacroPackage": false,
+          "requires": [
+            "crypto4cj.utils"
+          ],
+          "cjPath": "D:\\gitcode\\oss-sdk\\lib",
+          "libPath": "D:\\gitcode\\oss-sdk\\lib\\crypto4cj",
+          "libName": "crypto4cj.sha384cj"
         }
       },
       "packageRequiresSort": [
-        "httpclient4cj/httpclient4cj",
-        "obs4cj/logger",
-        "obs4cj/services.exception",
-        "obs4cj/util",
-        "obs4cj/services.model",
-        "obs4cj/services",
-        "obs4cj/services.progress",
-        "obs4cj/services.requestHandler",
-        "obs4cj/services.responseHandler",
-        "obs4cj/services.action",
-        "obs4cj/services.client",
-        "obs4cj/obstest",
-        "obs4cj/services.crypto",
-        "obs4cj/testFile"
+        "crypto4cj",
+        "crypto4cj.utils",
+        "crypto4cj.aescj",
+        "crypto4cj.bignumcj",
+        "crypto4cj.digestcj",
+        "crypto4cj.hmaccj",
+        "crypto4cj.md5cj",
+        "crypto4cj.pbkdf2cj",
+        "crypto4cj.rc2cj",
+        "crypto4cj.rc4cj",
+        "crypto4cj.sha1cj",
+        "crypto4cj.sha224cj",
+        "crypto4cj.sha256cj",
+        "crypto4cj.sha384cj",
+        "crypto4cj.sha512cj",
+        "crypto4cj.symmetrycj",
+        "crypto4cj.rsacj",
+        "crypto4cj.dhcj",
+        "crypto4cj.dsacj",
+        "crypto4cj.eccj",
+        "httpclient4cj",
+        "obs4cj.logger",
+        "obs4cj.services.exception",
+        "obs4cj.util",
+        "obs4cj.services.model",
+        "obs4cj.services",
+        "obs4cj.services.progress",
+        "xml_ffi",
+        "obs4cj.services.requestHandler",
+        "obs4cj.services.responseHandler",
+        "obs4cj.services.action",
+        "obs4cj",
+        "obs4cj.services.client",
+        "obs4cj.obstest",
+        "obs4cj.services.crypto",
+        "obs4cj.testFile"
       ]
     }
   },

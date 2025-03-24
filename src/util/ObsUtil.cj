@@ -35,10 +35,8 @@ internal import std. core.*
 public class ObsUtil {
     public static func getNowTime(): String {
         var now = DateTime.now()
-        var utc = TimeZone.load("UTC")
-        now.inTimeZone(utc)
         var customPtn = "www, dd MMM yyyy HH:mm:ss z"
-        return now.toString(customPtn)
+        return now.inUTC().toString(customPtn)
     }
 
     public static func getCryptoString(shaStr: String, sk: String): String {

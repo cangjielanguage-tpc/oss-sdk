@@ -34,7 +34,7 @@ internal import obs4cj.services.*
 internal import obs4cj.services.client.*
 internal import obs4cj.services.model.*
 internal import std.unittest.*
-internal import encoding.xml.*
+internal import xml_ffi.*
 internal import std.crypto.digest.*
 import std.unittest.testmacro.*
 import std.unittest.*

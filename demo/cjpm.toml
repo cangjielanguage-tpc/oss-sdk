@@ -1,7 +1,7 @@
 [dependencies]
 
 [package]
-  cjc-version = "0.53.4"
+  cjc-version = "0.53.18"
   description = "nothing here"
   name = "demotest"
   output-type = "executable"
@@ -11,4 +11,4 @@
 [target]
   [target.x86_64-w64-mingw32]
     [target.x86_64-w64-mingw32.bin-dependencies]
-      path-option = [ "../target/release/obs4cj", "../lib/httpclient4cj" ]
+      path-option = [ "../target/release/obs4cj", "../lib/httpclient4cj", "../lib/xml_ffi", "../lib/crypto4cj" ]

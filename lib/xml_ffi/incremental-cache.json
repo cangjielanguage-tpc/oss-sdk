@@ -1,0 +1,14 @@
+{
+  "packageInformation": {
+    "xml_ffi": {
+      "rootPackageName": "xml_ffi",
+      "fileNameHash": "-3814644399802806567",
+      "timeStamp": 1731308003,
+      "buildFlag": true,
+      "exeName": "",
+      "hasSubPkgs": false
+    }
+  },
+  "jsonHash": "5243347251105709398",
+  "rootPackageName": "xml_ffi"
+}
