@@ -3,9 +3,10 @@
     "httpclient4cj": {
       "rootPackageName": "httpclient4cj",
       "fileNameHash": "2090843296237141527",
-      "timeStamp": 1737614594,
+      "timeStamp": 1721207530,
       "buildFlag": true,
-      "exeName": ""
+      "exeName": "",
+      "hasSubPkgs": false
     }
   },
   "jsonHash": "-8182052947334664883",

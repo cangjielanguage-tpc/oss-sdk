@@ -1,14 +1,12 @@
 [dependencies]
 
 [package]
-  cjc-version = "0.53.4"
-  description = "nothing here"
+  cjc-version = "0.53.18"
   name = "obs4cj"
-  output-type = "static"
+  output-type = "dynamic"
   version = "1.0.0"
-  [package.package-configuration]
 
 [target]
   [target.x86_64-w64-mingw32]
     [target.x86_64-w64-mingw32.bin-dependencies]
-      path-option = [ "./lib/httpclient4cj", "./lib/crypto4cj" ]
+      path-option = [ "./lib/crypto4cj", "./lib/httpclient4cj", "./lib/xml_ffi" ]

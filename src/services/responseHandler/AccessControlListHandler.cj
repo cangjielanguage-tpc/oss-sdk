@@ -26,7 +26,7 @@ internal import std. collection.*
 internal import std. core.*
 internal import obs4cj.services.model.*
 
-internal import encoding.xml.*
+internal import xml_ffi.*
 
 public class AccessControlListHandler <: SaxHandler {
     private var curTag: String

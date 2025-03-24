@@ -25,17 +25,12 @@ package obs4cj.services.action
 
 internal import httpclient4cj.*
 internal import crypto.digest.*
-
 internal import std.convert.*
 internal import std.time.*
 internal import std.collection.*
 internal import encoding.hex.*
-
-internal import encoding.xml.*
-
+internal import xml_ffi.*
 internal import std.crypto.digest.*
-
-
 internal import obs4cj.util.*
 internal import obs4cj.services.responseHandler.*
 internal import obs4cj.services.requestHandler.*
@@ -71,7 +66,9 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
             )
             //body长度
             contentLength = content.size.toString()
+        
             body = RealRequestBody.create(MediaType.parse("application/xml"), content)
+                println(content)
         } else {
             body = RealRequestBody.create(Option<MediaType>.None, "")
         }
@@ -177,7 +174,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
 
         let response = call.execute()
 
-      
         var responseCode = response.getCode()
         if ((responseCode >= 400 && responseCode < 500) || responseCode == 304) {
             return false
@@ -260,7 +256,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-
         var fullUrl = "/"
         var signUrl = ObsUtil.getfullUrl(fullUrl, hostName, bucketName, "acl")
 
@@ -288,8 +283,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         accessControlList = accessControlListHandler.getAccessControlList().getOrThrow()
         setHeadersAndStatus(accessControlList, response, false)
         return accessControlList
-
-   
     }
 
     public func listAllBucketsImpl(request: ListBucketsRequest): ListBucketsResult {
@@ -304,7 +297,7 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         url = ObsUtil.addRequestParametersToUrlPath(url, requestParameters, false)
 
         if (request.isQueryLocation()) {
-              putHeader(headers, "", Constants.TRUE)
+            putHeader(headers, "", Constants.TRUE)
         }
         if (request.getBucketType().isSome()) {
             putHeader(
@@ -349,10 +342,8 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
 
         let response = call.execute()
 
-         
         var bucketHandler = ListBucketsHandler()
         var listBucketsResult = ListBucketsResult()
-
 
         let xml = XmlParser(bucketHandler)
         xml.parse(response.getBody().getOrThrow().getString())
@@ -391,7 +382,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var fullUrl = "/"
         var signUrl = ObsUtil.getfullUrl(fullUrl, hostName, bucketMetadataInfoRequest.getBucketName(), "")
 
@@ -430,7 +420,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var fullUrl = "/"
         var signUrl = ObsUtil.getfullUrl(fullUrl, hostName, bucketName, "policy")
 
@@ -469,7 +458,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var fullUrl = "/"
         var signUrl = ObsUtil.getfullUrl(fullUrl, hostName, bucketName, "policy")
 
@@ -529,7 +517,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var fullUrl = "/"
         var signUrl = ObsUtil.getfullUrl(fullUrl, hostName, setBucketQuotaRequest.getBucketName(), "quota")
 
@@ -567,7 +554,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var fullUrl = "/"
         var signUrl = ObsUtil.getfullUrl(fullUrl, hostName, bucketName, "policy")
 
@@ -609,7 +595,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var fullUrl = "/"
         var signUrl = ObsUtil.getfullUrl(fullUrl, hostName, bucketName, "location")
 
@@ -630,7 +615,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         var responseCode = response.getCode()
         RestUtils.checkResponse(responseCode, response)
 
-         
         var handler = BucketLocationHandler()
         let xml = XmlParser(handler)
         xml.parse(response.getBody().getOrThrow().getString())
@@ -653,7 +637,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var fullUrl = "/"
         var signUrl = ObsUtil.getfullUrl(fullUrl, hostName, bucketName, "storageinfo")
 
@@ -673,7 +656,7 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         let response = call.execute()
         var responseCode = response.getCode()
         RestUtils.checkResponse(responseCode, response)
-         
+
         var handler = BucketStorageInfoHandler()
         let xml = XmlParser(handler)
         xml.parse(response.getBody().getOrThrow().getString())
@@ -697,7 +680,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var fullUrl = "/"
         var signUrl = ObsUtil.getfullUrl(fullUrl, hostName, bucketName, "quota")
 
@@ -718,7 +700,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         var responseCode = response.getCode()
         RestUtils.checkResponse(responseCode, response)
 
-         
         var handler = BucketQuotaHandler()
         let xml = XmlParser(handler)
         xml.parse(response.getBody().getOrThrow().getString())
@@ -762,7 +743,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var fullUrl = "/"
         var signUrl = ObsUtil.getfullUrl(fullUrl, hostName, resquest.getBucketName(), "storageClass")
 
@@ -783,7 +763,7 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         var responseCode = response.getCode()
         RestUtils.checkResponse(responseCode, response)
 
-         return build(response)
+        return build(response)
     }
 
     public func getBucketStoragePolicyImpl(bucketName: String): BucketStoragePolicyConfiguration {
@@ -800,7 +780,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var fullUrl = "/"
         var signUrl = ObsUtil.getfullUrl(fullUrl, hostName, bucketName, "storageClass")
 
@@ -820,7 +799,7 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         let response = call.execute()
         var responseCode = response.getCode()
         RestUtils.checkResponse(responseCode, response)
-         
+
         var handler = BucketStoragePolicyHandler()
         let xml = XmlParser(handler)
         xml.parse(response.getBody().getOrThrow().getString())
@@ -948,14 +927,12 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         //元数据放入请求头
         renameMetadataKeys(putObjectRequest.getBucketName(), requestbuilder, headers, true)
 
-        
-
         var fullUrl = "/" + putObjectRequest.getObjectKey()
         var signUrl = ObsUtil.getfullUrl(fullUrl, hostName, putObjectRequest.getBucketName(), "")
 
         //签名
         var shaStr = AbstractAuthentication.makeServiceCanonicalString(requestbuilder, "PUT", signUrl)
-
+        println(shaStr)
         requestbuilder.header(
             CommonHeaders.AUTHORIZATION,
             "OBS " + ak.getOrThrow() + ":" + ObsUtil.getCryptoString(shaStr, sk.getOrThrow())
@@ -1010,8 +987,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
     }
 
     public func transGetObjectParams(request: GetObjectRequest, params: HashMap<String, String>) {
-    
-
         if (request.getReplaceMetadata().isSome()) {
             if (!request.getReplaceMetadata().getOrThrow().getCacheControl().isEmpty()) {
                 params.put(ObsRequestParams.RESPONSE_CACHE_CONTROL,
@@ -1100,7 +1075,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = ""
         if (urlArray.size >= 2) {
@@ -1111,6 +1085,7 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         var signUrl = ObsUtil.getfullUrl(fullUrl, hostName, getObjectRequest.getBucketName(), queryString)
         //签名
         var shaStr = AbstractAuthentication.makeServiceCanonicalString(requestbuilder, "GET", signUrl)
+        println(shaStr)
         requestbuilder.header(
             CommonHeaders.AUTHORIZATION,
             "OBS " + ak.getOrThrow() + ":" + ObsUtil.getCryptoString(shaStr, sk.getOrThrow())
@@ -1215,7 +1190,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var fullUrl = "/" + setObjectMetadataRequest.getObjectKey()
         var signUrl = ObsUtil.getfullUrl(fullUrl, hostName, setObjectMetadataRequest.getBucketName(), "metadata")
 
@@ -1262,7 +1236,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var fullUrl = "/" + request.getObjectKey()
         var signUrl = ObsUtil.getfullUrl(fullUrl, hostName, request.getBucketName(), "")
 
@@ -1441,7 +1414,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/" + request.getObjectKey()
@@ -1485,7 +1457,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var fullUrl = "/" + getObjectAclRequest.getObjectKey()
         var signUrl = ObsUtil.getfullUrl(fullUrl, hostName, getObjectAclRequest.getBucketName(), "acl")
 
@@ -1560,7 +1531,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var fullUrl = "/"
         var signUrl = ObsUtil.getfullUrl(fullUrl, hostName, listObjectsRequest.getBucketName(), "")
 
@@ -1629,7 +1599,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = ""
         if (urlArray.size > 1) {
@@ -1668,7 +1637,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
 
         var ret = DeleteObjectResult(deleteMarker, request.getObjectKey(), versiion)
 
-
         setHeadersAndStatus(ret, response, false)
 
         return ret
@@ -1687,7 +1655,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = ""
         if (urlArray.size > 1) {
@@ -1747,8 +1714,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
 
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
-
-        
 
         var urlArray = url.split("?")
         var queryString = ""
@@ -1832,7 +1797,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var queryString = "delete"
         var fullUrl = "/"
 
@@ -1892,7 +1856,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var queryString = ""
         var fullUrl = "/" + request.getDestinationObjectKey()
 
@@ -1996,7 +1959,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
             requestbuilder.header(CommonHeaders.HOST, hostName)
             requestbuilder.header("Date", ObsUtil.getNowTime())
 
-            
             var queryString = "acl"
             var fullUrl = "/" + objectKey
             var signUrl = ObsUtil.getfullUrl(fullUrl, hostName, bucketName, queryString)
@@ -2050,7 +2012,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         headers.putAll(request.getHeaders().getOrThrow())
         headers.put(CommonHeaders.HOST, hostName)
 
-        
         var urlArray = url.split("?")
         var queryString = ""
         if (urlArray.size > 1) {
@@ -2059,7 +2020,7 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         var fullUrl = "/" + request.getObjectKey()
         var signUrl = ObsUtil.getfullUrl(fullUrl, hostName, request.getBucketName(), queryString)
         //签名
-      
+
         var method = HttpMethodEnum.getName(request.getMethod().getOrThrow()).toAsciiUpper()
         var shaStr = AbstractAuthentication.makeServiceCanonicalStringBysignture(headers, method, signUrl, expire)
         var signature = ObsUtil.getCryptoString(shaStr, sk.getOrThrow())
@@ -2129,7 +2090,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/" + request.getObjectKey()
@@ -2183,7 +2143,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/" + request.getObjectKey()
@@ -2206,7 +2165,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         var responseCode = response.getCode()
         RestUtils.checkResponse(responseCode, response)
 
-    
         var ret = TruncateObjectResult()
 
         setHeadersAndStatus(ret, response, false)
@@ -2241,7 +2199,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/"
@@ -2292,7 +2249,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/"
@@ -2352,7 +2308,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/"
@@ -2413,7 +2368,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/"
@@ -2463,7 +2417,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/"
@@ -2483,8 +2436,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         let response = call.execute()
         var responseCode = response.getCode()
         RestUtils.checkResponse(responseCode, response)
-
-    
 
         return build(response)
     }
@@ -2512,7 +2463,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/"
@@ -2565,7 +2515,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/"
@@ -2619,7 +2568,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/"
@@ -2666,7 +2614,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/"
@@ -2731,7 +2678,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var queryString = ""
         var urlArray = url.split("?")
         if (urlArray.size > 1) {
@@ -2834,7 +2780,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/" + request.getObjectKey()
@@ -2891,7 +2836,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/"
@@ -2938,7 +2882,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/"
@@ -2991,7 +2934,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/"
@@ -3032,7 +2974,7 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         url = ObsUtil.addRequestParametersToUrlPath(url, requestParameters, false)
 
         var xml = ObsConvertor().transBucketLoggingConfiguration(request.getLoggingConfiguration().getOrThrow())
-   
+
         var body = RealRequestBody.create(MediaType.get("application/xml"), xml)
         //请求设置url和body
         ObsUtil.createRequestBuilder(body, url, "put", requestbuilder)
@@ -3042,7 +2984,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/"
@@ -3089,7 +3030,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/"
@@ -3145,7 +3085,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/"
@@ -3192,7 +3131,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/"
@@ -3245,7 +3183,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/"
@@ -3296,7 +3233,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/"
@@ -3343,7 +3279,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/"
@@ -3396,7 +3331,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/"
@@ -3485,7 +3419,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/" + request.getObjectKey()
@@ -3520,7 +3453,7 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
     public func uploadPartImpl(request: UploadPartRequest): UploadPartResult {
         var requestParameters: HashMap<String, String> = HashMap<String, String>()
         var headers: HashMap<String, String> = HashMap<String, String>()
-       RequestConvertor().transUploadPartRequest(request, requestParameters, headers)
+        RequestConvertor().transUploadPartRequest(request, requestParameters, headers)
 
         let requestbuilder: RequestBuilder = Request.builder()
         var hostName = ObsUtil.getHostName(
@@ -3602,7 +3535,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/" + request.getObjectKey()
@@ -3666,7 +3598,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/" + request.getObjectKey()
@@ -3732,7 +3663,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/" + request.getObjectKey()
@@ -3788,7 +3718,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/" + request.getObjectKey()
@@ -3874,7 +3803,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         requestbuilder.header(CommonHeaders.HOST, hostName)
         requestbuilder.header("Date", ObsUtil.getNowTime())
 
-        
         var urlArray = url.split("?")
         var queryString = urlArray[1]
         var fullUrl = "/"
@@ -3901,7 +3829,6 @@ public open class AbstractBucketClient <: AbstractRequestConvertor {
         xmlres.parse(response.getBody().getOrThrow().getString())
 
         var result = MultipartUploadListing()
-
 
         setHeadersAndStatus(result, response, false)
 

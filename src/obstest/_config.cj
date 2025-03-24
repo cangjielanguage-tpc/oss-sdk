@@ -22,6 +22,20 @@
  */
 package obs4cj.obstest
 
+internal import std.collection.*
+internal import std.time.*
+internal import std.io.*
+internal import std.sync.*
+internal import std.fs.*
+internal import encoding.url.*
+internal import crypto.crypto.*
+internal import obs4cj.util.*
+internal import obs4cj.services.*
+internal import obs4cj.services.client.*
+internal import obs4cj.services.model.*
+internal import std.unittest.*
+internal import xml_ffi.*
+internal import std.crypto.digest.*
 internal import obs4cj.util.*
 internal import obs4cj.services.client.*
 internal import obs4cj.*

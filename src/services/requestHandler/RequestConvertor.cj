@@ -20,19 +20,19 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package obs4cj. services.requestHandler
+package obs4cj.services.requestHandler
 
 internal import obs4cj.logger.*
-  internal import crypto.crypto.*
-  internal import crypto.digest.*
-internal import std. crypto.digest.*
-internal import std. io.*
-  internal import encoding.hex.*
-  internal import encoding.base64.*
-internal import std. time.*
+internal import crypto.crypto.*
+internal import crypto.digest.*
+internal import std.crypto.digest.*
+internal import std.io.*
+internal import encoding.hex.*
+internal import encoding.base64.*
+internal import std.time.*
 
 public class RequestConvertor <: AbstractRequestConvertor {
-     static let LOGGER = SdkLoggerFactory.getLogger("RequestConvertor")
+    static let LOGGER = SdkLoggerFactory.getLogger("RequestConvertor")
 
     public func transSetObjectMetadataRequest(request: SetObjectMetadataRequest): Map<String, String> {
         var headers: Map<String, String> = HashMap<String, String>()
@@ -225,8 +225,9 @@ public class RequestConvertor <: AbstractRequestConvertor {
             )
         }
         if (!request.getIfMatchTag().isEmpty()) {
-            putHeader(headers, Constants.OBS_HEADER_PREFIX + "copy-source-if-match", request.getIfMatchTag().trimAscii()
-            )
+            putHeader(headers, Constants.OBS_HEADER_PREFIX + "copy-source-if-match", request
+                .getIfMatchTag()
+                .trimAscii())
         }
         if (!request.getIfNoneMatchTag().isEmpty()) {
             putHeader(
@@ -238,7 +239,6 @@ public class RequestConvertor <: AbstractRequestConvertor {
     }
 
     public func transConditionGetObjectHeaders(request: GetObjectRequest, headers: Map<String, String>) {
-     
         if (request.getIfModifiedSince().isSome()) {
             headers.put(CommonHeaders.IF_MODIFIED_SINCE,
                 ServiceUtils.formatRfc822Date(request.getIfModifiedSince().getOrThrow()))
@@ -259,7 +259,6 @@ public class RequestConvertor <: AbstractRequestConvertor {
     }
 
     public func transSseCSourceHeaders(sseCHeader: Option<SseCHeader>, headers: Map<String, String>) {
-      
         if (sseCHeader.isSome()) {
             var algorithm: String = SSEAlgorithmEnum.getName(sseCHeader.getOrThrow().getSSEAlgorithm())
             putHeader(
@@ -495,9 +494,6 @@ public class RequestConvertor <: AbstractRequestConvertor {
     }
 
     public func transCreateBucketRequest(request: CreateBucketRequest): HashMap<String, String> {
-
-       
-
         var headers: HashMap<String, String> = HashMap<String, String>()
 
         if (request.getBucketStorageClass().isSome()) {
@@ -527,8 +523,10 @@ public class RequestConvertor <: AbstractRequestConvertor {
         var extensionPermissionEnums: Set<String> = request.getAllGrantPermissions()
         if (!extensionPermissionEnums.isEmpty()) {
             for (extensionPermissionEnum in extensionPermissionEnums) {
-                var domainIds: Set<String> = request.getDomainIdsByGrantPermission(
-                    ExtensionBucketPermissionEnum.getCode(extensionPermissionEnum).getOrThrow()).getOrThrow()
+                var domainIds: Set<String> = request
+                    .getDomainIdsByGrantPermission(
+                        ExtensionBucketPermissionEnum.getCode(extensionPermissionEnum).getOrThrow())
+                    .getOrThrow()
                 var domainIdList: ArrayList<String> = ArrayList<String>()
                 for (domainId in domainIds) {
                     domainIdList.append("id=" + domainId)
@@ -556,7 +554,6 @@ public class RequestConvertor <: AbstractRequestConvertor {
                 RedundancyTypeEnum.getName(RedundancyTypeEnum.FUSION)
             )
         }
-      
 
         if (ActionEnum.getName(request.getFusionAllowUpgrade()) != ActionEnum.getName(ActionEnum.DEFAULT)) {
             putHeader(
@@ -941,7 +938,6 @@ public class RequestConvertor <: AbstractRequestConvertor {
         var contentTypeStr: String = (contentType.getOrThrow() as String).getOrThrow()
         headers.put(CommonHeaders.CONTENT_TYPE, contentTypeStr)
 
-       
         var ssec = SseCHeader()
         ssec.setSseCKeyBase64("")
         ssec.getSseCKeyBase64()
@@ -989,9 +985,8 @@ public class RequestConvertor <: AbstractRequestConvertor {
                 //这个数组是给md5加密用的
                 var fileByte = request.getFile().getOrThrow().readToEnd()
                 //这段已经对文件进行了截取
-              request.getFile().getOrThrow().seek(SeekPosition.Begin(offset))
+                request.getFile().getOrThrow().seek(SeekPosition.Begin(offset))
 
-                
                 if (request.isAttachMd5() && request.getContentMd5().isEmpty()) {
                     headers.put(CommonHeaders.CONTENT_MD5,
                         toBase64String(ServiceUtils.computeMD5Hash(fileByte, partSize, offset)))
@@ -1004,8 +999,7 @@ public class RequestConvertor <: AbstractRequestConvertor {
 
                 request.setInput(arr)
             } catch (e: Exception) {
-               LOGGER.error(e)
-
+                LOGGER.error(e)
             }
         } else if (request.getInput().isSome()) {
             if (request.getPartSize() != 0 && request.getPartSize() > 0) {

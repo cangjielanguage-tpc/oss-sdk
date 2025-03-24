@@ -24,7 +24,7 @@ package obs4cj. services.requestHandler
 
  
   internal import encoding.url.*
-  internal import encoding.xml.*
+  internal import xml_ffi.*
 internal import std.core.*
 
 
@@ -59,25 +59,26 @@ public class ObsConvertor {
 
                     var subBuilder = StringBuilder()
                     if (grantee is CanonicalGrantee) {
-                        subBuilder.append(XmlElement("Grantee", XmlElement("ID", grantee.getIdentifier()).toString()))
+                        XmlElement("ID", grantee.getIdentifier()).toString()
+                        subBuilder.append(XmlElement("Grantee", XmlElement("ID", grantee.getIdentifier()).toString()).toString())
                     } else if (grantee is GroupGrantee) {
                         match ((grantee as GroupGrantee).getOrThrow().getGroupGranteeType().getOrThrow()) {
                             case GroupGranteeEnum.ALL_USERS =>
                                 var CannedStr = transGroupGrantee(
                                     (grantee as GroupGrantee).getOrThrow().getGroupGranteeType().getOrThrow())
-                                subBuilder.append(XmlElement("Grantee", XmlElement("Canned", CannedStr).toString()))
+                                subBuilder.append(XmlElement("Grantee", XmlElement("Canned", CannedStr).toString()).toString())
                             case _ => continue
                         }
                     } else {
-                        subBuilder.append(XmlElement("Grantee", XmlElement("ID", grantee.getIdentifier()).toString()))
+                        subBuilder.append(XmlElement("Grantee", XmlElement("ID", grantee.getIdentifier()).toString()).toString())
                     }
 
                     if (subBuilder.size > 0) {
                         if (permission.isSome()) {
-                            subBuilder.append(XmlElement("Permission", permission.getOrThrow().getPermissionString()))
+                            subBuilder.append(XmlElement("Permission", permission.getOrThrow().getPermissionString()).toString())
                         }
                         if (isBucket) {
-                            subBuilder.append(XmlElement("Delivered", gap.isDelivered().toString()))
+                            subBuilder.append(XmlElement("Delivered", gap.isDelivered().toString()).toString())
                         }
                     }
                     StringBuilderChind.append(subBuilder)
@@ -140,7 +141,7 @@ public class ObsConvertor {
                 chirdElement.append(XmlElement("Key", encodedString).toString())
 
                 if (!nav.getVersion().isEmpty()) {
-                    chirdElement.append(XmlElement("VersionId", nav.getVersion()))
+                    chirdElement.append(XmlElement("VersionId", nav.getVersion()).toString())
                 }
                 contentStr.append(XmlElement("Object", chirdElement.toString()).toString())
             }
@@ -155,37 +156,37 @@ public class ObsConvertor {
     public func transBucketInventoryConfiguration(inventoryConfiguration: InventoryConfiguration) {
         var builder = StringBuilder()
 
-        builder.append(XmlElement("Id", inventoryConfiguration.getConfigurationId()))
-        builder.append(XmlElement("IsEnabled", inventoryConfiguration.getEnabled().toString()))
+        builder.append(XmlElement("Id", inventoryConfiguration.getConfigurationId()).toString())
+        builder.append(XmlElement("IsEnabled", inventoryConfiguration.getEnabled().toString()).toString())
 
         if (!inventoryConfiguration.getObjectPrefix().isEmpty()) {
             builder.append(
-                XmlElement("Filter", XmlElement("Prefix", inventoryConfiguration.getObjectPrefix()).toString()))
+                XmlElement("Filter", XmlElement("Prefix", inventoryConfiguration.getObjectPrefix()).toString()).toString())
         }
 
         var content = StringBuilder()
 
-        content.append(XmlElement("Format", inventoryConfiguration.getInventoryFormat()))
-        content.append(XmlElement("Bucket", inventoryConfiguration.getDestinationBucket()))
+        content.append(XmlElement("Format", inventoryConfiguration.getInventoryFormat()).toString())
+        content.append(XmlElement("Bucket", inventoryConfiguration.getDestinationBucket()).toString())
 
         if (!inventoryConfiguration.getInventoryPrefix().isEmpty()) {
-            content.append(XmlElement("Prefix", inventoryConfiguration.getInventoryPrefix()))
+            content.append(XmlElement("Prefix", inventoryConfiguration.getInventoryPrefix()).toString())
         }
-        builder.append(XmlElement("Destination", content.toString()))
+        builder.append(XmlElement("Destination", content.toString()).toString())
 
         var content1 = StringBuilder()
 
-        content1.append(XmlElement("Frequency", inventoryConfiguration.getFrequency()))
-        builder.append(XmlElement("Schedule", content1.toString()))
+        content1.append(XmlElement("Frequency", inventoryConfiguration.getFrequency()).toString())
+        builder.append(XmlElement("Schedule", content1.toString()).toString())
 
-        builder.append(XmlElement("IncludedObjectVersions", inventoryConfiguration.getIncludedObjectVersions()))
+        builder.append(XmlElement("IncludedObjectVersions", inventoryConfiguration.getIncludedObjectVersions()).toString())
 
         if (inventoryConfiguration.getOptionalFields().isSome()) {
             var content2 = StringBuilder()
             for (optionalField in inventoryConfiguration.getOptionalFields().getOrThrow()) {
                 content2.append(XmlElement("Field", optionalField).toString())
             }
-            builder.append(XmlElement("OptionalFields", content2.toString()))
+            builder.append(XmlElement("OptionalFields", content2.toString()).toString())
         }
         return XmlElement("InventoryConfiguration", builder.toString()).toString()
     }
@@ -195,27 +196,27 @@ public class ObsConvertor {
         for (rule in config.getRules().getOrThrow()) {
             var content = StringBuilder()
             if (!rule.getId().isEmpty()) {
-                content.append(XmlElement("ID", rule.getId()))
+                content.append(XmlElement("ID", rule.getId()).toString())
             }
             if (rule.getTagSet().isSome()) {
                 var filterBuilder = StringBuilder()
                 var andBuilder = StringBuilder()
                 if (!rule.getPrefix().isEmpty()) {
-                    andBuilder.append(XmlElement("Prefix", rule.getPrefix()))
+                    andBuilder.append(XmlElement("Prefix", rule.getPrefix()).toString())
                 }
                 if (rule.getTagSet().isSome()) {
                     transTagSet(rule, andBuilder)
                 }
 
-                filterBuilder.append(XmlElement("And", andBuilder.toString()))
-                content.append(XmlElement("Filter", filterBuilder.toString()))
+                filterBuilder.append(XmlElement("And", andBuilder.toString()).toString())
+                content.append(XmlElement("Filter", filterBuilder.toString()).toString())
             } else if (!rule.getPrefix().isEmpty()) {
-                content.append(XmlElement("Prefix", rule.getPrefix()))
+                content.append(XmlElement("Prefix", rule.getPrefix()).toString())
             }
             if (rule.getEnabled()) {
-                content.append(XmlElement("Status", "Enabled"))
+                content.append(XmlElement("Status", "Enabled").toString())
             } else {
-                content.append(XmlElement("Status", "Disabled"))
+                content.append(XmlElement("Status", "Disabled").toString())
             }
 
             if (rule.getTransitions().isSome()) {
@@ -236,9 +237,9 @@ public class ObsConvertor {
 
                 noncurrentVersionBuilder.append(
                     XmlElement("NoncurrentDays", rule.getNoncurrentVersionExpiration().getOrThrow().getDays().toString()
-                ))
+                ).toString())
 
-                content.append(XmlElement("NoncurrentVersionExpiration", noncurrentVersionBuilder.toString()))
+                content.append(XmlElement("NoncurrentVersionExpiration", noncurrentVersionBuilder.toString()).toString())
             }
             if (rule.getAbortIncompleteMultipartUpload().getOrThrow().getDaysAfterInitiation() > 0) {
                 var abortIncompleteMultipartUpload = StringBuilder()
@@ -247,13 +248,13 @@ public class ObsConvertor {
                     XmlElement(
                         "DaysAfterInitiation",
                         rule.getAbortIncompleteMultipartUpload().getOrThrow().getDaysAfterInitiation().toString()
-                    )
+                    ).toString()
                 )
 
-                content.append(XmlElement("AbortIncompleteMultipartUpload", abortIncompleteMultipartUpload.toString()))
+                content.append(XmlElement("AbortIncompleteMultipartUpload", abortIncompleteMultipartUpload.toString()).toString())
             }
 
-            builder.append(XmlElement("Rule", content.toString()))
+            builder.append(XmlElement("Rule", content.toString()).toString())
         }
         return XmlElement("LifecycleConfiguration", builder.toString()).toString()
     }
@@ -266,14 +267,14 @@ public class ObsConvertor {
 
         for (tag in tags) {
             var content = StringBuilder()
-            content.append(XmlElement("Key", tag.getKey()))
+            content.append(XmlElement("Key", tag.getKey()).toString())
 
             if (!tag.getValue().isEmpty()) {
-                content.append(XmlElement("Value", tag.getValue()))
+                content.append(XmlElement("Value", tag.getValue()).toString())
             } else {
-                content.append(XmlElement("Value", ""))
+                content.append(XmlElement("Value", "").toString())
             }
-            b.append(XmlElement("Tag", content.toString()))
+            b.append(XmlElement("Tag", content.toString()).toString())
         }
     }
 
@@ -283,15 +284,15 @@ public class ObsConvertor {
             if (transition.getObjectStorageClass().isSome()) {
                 if (transition.getDate().isSome()) {
                     content.append(
-                        XmlElement("Date", ServiceUtils.formatIso8601MidnightDate(transition.getDate().getOrThrow())))
+                        XmlElement("Date", ServiceUtils.formatIso8601MidnightDate(transition.getDate().getOrThrow())).toString())
                 } else if (transition.getDays() != 0) {
-                    content.append(XmlElement("Days", transition.getDays().toString()))
+                    content.append(XmlElement("Days", transition.getDays().toString()).toString())
                 }
                 content.append(
                     XmlElement("StorageClass", StorageClassEnum.getName(transition.getObjectStorageClass().getOrThrow())
-                ))
+                ).toString())
             }
-            b.append(XmlElement("Transition", content.toString()))
+            b.append(XmlElement("Transition", content.toString()).toString())
         }
     }
 
@@ -303,13 +304,13 @@ public class ObsConvertor {
                 XmlElement(
                     "Date",
                     ServiceUtils.formatIso8601MidnightDate(rule.getExpiration().getOrThrow().getDate().getOrThrow())
-                )
+                ).toString()
             )
         } else if (rule.getExpiration().getOrThrow().getDays() != 0) {
-            content.append(XmlElement("Days", rule.getExpiration().getOrThrow().getDays().toString()))
+            content.append(XmlElement("Days", rule.getExpiration().getOrThrow().getDays().toString()).toString())
         }
 
-        b.append(XmlElement("Expiration", content.toString()))
+        b.append(XmlElement("Expiration", content.toString()).toString())
     }
 
     private func transNoncurrentVersionTransition(rule: Rule, b: StringBuilder) {
@@ -317,15 +318,15 @@ public class ObsConvertor {
             var content = StringBuilder()
             if (noncurrentVersionTransition.getObjectStorageClass().isSome() && noncurrentVersionTransition.getDays() !=
                 0) {
-                content.append(XmlElement("NoncurrentDays", noncurrentVersionTransition.getDays().toString()))
+                content.append(XmlElement("NoncurrentDays", noncurrentVersionTransition.getDays().toString()).toString())
                 content.append(
                     XmlElement(
                         "StorageClass",
                         StorageClassEnum.getName(noncurrentVersionTransition.getObjectStorageClass().getOrThrow())
-                    )
+                    ).toString()
                 )
             }
-            b.append(XmlElement("NoncurrentVersionTransition", content.toString()))
+            b.append(XmlElement("NoncurrentVersionTransition", content.toString()).toString())
         }
     }
 
@@ -348,7 +349,7 @@ public class ObsConvertor {
                     XmlElement(
                         "RestoreJob",
                         XmlElement("Tier", RestoreTierEnum.getName(req.getRestoreTier().getOrThrow())).toString()
-                    )
+                    ).toString()
                 )
             }
 
@@ -367,34 +368,34 @@ public class ObsConvertor {
                 var content = StringBuilder()
 
                 if (!rule.getId().isEmpty()) {
-                    content.append(XmlElement("ID", rule.getId()))
+                    content.append(XmlElement("ID", rule.getId()).toString())
                 }
                 if (rule.getAllowedMethod().isSome()) {
                     for (method in rule.getAllowedMethod().getOrThrow()) {
-                        content.append(XmlElement("AllowedMethod", method))
+                        content.append(XmlElement("AllowedMethod", method).toString())
                     }
                 }
 
                 if (rule.getAllowedOrigin().isSome()) {
                     for (origin in rule.getAllowedOrigin().getOrThrow()) {
-                        content.append(XmlElement("AllowedOrigin", origin))
+                        content.append(XmlElement("AllowedOrigin", origin).toString())
                     }
                 }
 
                 if (rule.getAllowedHeader().isSome()) {
                     for (header in rule.getAllowedHeader().getOrThrow()) {
-                        content.append(XmlElement("AllowedHeader", header))
+                        content.append(XmlElement("AllowedHeader", header).toString())
                     }
                 }
-                content.append(XmlElement("MaxAgeSeconds", rule.getMaxAgeSecond().toString()))
+                content.append(XmlElement("MaxAgeSeconds", rule.getMaxAgeSecond().toString()).toString())
 
                 if (rule.getExposeHeader().isSome()) {
                     for (exposeHeader in rule.getExposeHeader().getOrThrow()) {
-                        content.append(XmlElement("ExposeHeader", exposeHeader))
+                        content.append(XmlElement("ExposeHeader", exposeHeader).toString())
                     }
                 }
 
-                builder.append(XmlElement("CORSRule", content.toString()))
+                builder.append(XmlElement("CORSRule", content.toString()).toString())
             }
             return XmlElement("CORSConfiguration", builder.toString()).toString()
         } catch (e: Exception) {
@@ -406,16 +407,16 @@ public class ObsConvertor {
         try {
             var builder = StringBuilder()
             if (!c.getAgency().isEmpty()) {
-                builder.append(XmlElement("Agency", String.fromUtf8(c.getAgency().toArray())))
+                builder.append(XmlElement("Agency", String.fromUtf8(c.getAgency().toArray())).toString())
             }
             if (c.isLoggingEnabled()) {
                 var content = StringBuilder()
 
                 if (!c.getTargetBucketName().isEmpty()) {
-                    content.append(XmlElement("TargetBucket", c.getTargetBucketName()))
+                    content.append(XmlElement("TargetBucket", c.getTargetBucketName()).toString())
                 }
                 if (!c.getLogfilePrefix().isEmpty()) {
-                    content.append(XmlElement("TargetPrefix", c.getLogfilePrefix()))
+                    content.append(XmlElement("TargetPrefix", c.getLogfilePrefix()).toString())
                 }
                 var grants = c.getTargetGrants()
                 if (grants.size > 0) {
@@ -423,10 +424,10 @@ public class ObsConvertor {
 
                     transGrantsBuilder(grants, grantsBuilder)
 
-                    content.append(XmlElement("TargetGrants", grantsBuilder.toString()))
+                    content.append(XmlElement("TargetGrants", grantsBuilder.toString()).toString())
                 }
 
-                builder.append(XmlElement("LoggingEnabled", content.toString()))
+                builder.append(XmlElement("LoggingEnabled", content.toString()).toString())
             }
 
             return XmlElement("BucketLoggingStatus", builder.toString()).toString()
@@ -442,15 +443,15 @@ public class ObsConvertor {
             if (permission.isSome()) {
                 var subBuilder = StringBuilder()
                 if (grantee is CanonicalGrantee) {
-                    subBuilder.append(XmlElement("Grantee", XmlElement("ID", grantee.getIdentifier()).toString()))
+                    subBuilder.append(XmlElement("Grantee", XmlElement("ID", grantee.getIdentifier()).toString()).toString())
                 } else if (grantee is GroupGrantee) {
                     var groupGranteeStr = transGroupGrantee(
                         (grantee as GroupGrantee).getOrThrow().getGroupGranteeType().getOrThrow())
-                    subBuilder.append(XmlElement("Grantee", XmlElement("Canned", groupGranteeStr).toString()))
+                    subBuilder.append(XmlElement("Grantee", XmlElement("Canned", groupGranteeStr).toString()).toString())
                 }
                 subBuilder.append(XmlElement("Permission", permission.getOrThrow().getPermissionString()).toString())
 
-                grantsBuilder.append(XmlElement("Grant", subBuilder.toString()))
+                grantsBuilder.append(XmlElement("Grant", subBuilder.toString()).toString())
             }
         }
     }
@@ -488,7 +489,7 @@ public class ObsConvertor {
                             "Protocol",
                             ProtocolEnum.getName(
                                 config.getRedirectAllRequestsTo().getOrThrow().getRedirectProtocol().getOrThrow())
-                        )
+                        ).toString()
                     )
                 }
 
@@ -498,10 +499,10 @@ public class ObsConvertor {
                 ).toString()
             }
             if (!config.getSuffix().isEmpty()) {
-                builder.append(XmlElement("IndexDocument", XmlElement("Suffix", config.getSuffix()).toString()))
+                builder.append(XmlElement("IndexDocument", XmlElement("Suffix", config.getSuffix()).toString()).toString())
             }
             if (!config.getKey().isEmpty()) {
-                builder.append(XmlElement("ErrorDocument", XmlElement("Key", config.getKey()).toString()))
+                builder.append(XmlElement("ErrorDocument", XmlElement("Key", config.getKey()).toString()).toString())
             }
 
             if (config.getRouteRules().getOrThrow().size > 0 && config.getRouteRules().isSome()) {
@@ -510,7 +511,7 @@ public class ObsConvertor {
                     content = transWebsiteRoutingRule(content, routingRule)
                 }
 
-                builder.append(XmlElement("RoutingRules", content.toString()))
+                builder.append(XmlElement("RoutingRules", content.toString()).toString())
             }
             return XmlElement("WebsiteConfiguration", builder.toString()).toString()
         } catch (e: Exception) {
@@ -528,12 +529,12 @@ public class ObsConvertor {
             var keyPrefixEquals = condition.getOrThrow().getKeyPrefixEquals()
             var hecre = condition.getOrThrow().getHttpErrorCodeReturnedEquals()
             if (!keyPrefixEquals.isEmpty()) {
-                content.append(XmlElement("KeyPrefixEquals", keyPrefixEquals))
+                content.append(XmlElement("KeyPrefixEquals", keyPrefixEquals).toString())
             }
             if (!hecre.isEmpty()) {
-                content.append(XmlElement("HttpErrorCodeReturnedEquals", hecre))
+                content.append(XmlElement("HttpErrorCodeReturnedEquals", hecre).toString())
             }
-            topBuilder.append(XmlElement("Condition", content.toString()))
+            topBuilder.append(XmlElement("Condition", content.toString()).toString())
         }
 
         var redirect = routingRule.getRedirect()
@@ -545,28 +546,28 @@ public class ObsConvertor {
             var replaceKeyPrefixWith = redirect.getOrThrow().getReplaceKeyPrefixWith()
             var redirectCode = redirect.getOrThrow().getHttpRedirectCode()
             if (!hostName.isEmpty()) {
-                redirectBuilder.append(XmlElement("HostName", hostName))
+                redirectBuilder.append(XmlElement("HostName", hostName).toString())
             }
             if (!redirectCode.isEmpty()) {
-                redirectBuilder.append(XmlElement("HttpRedirectCode", redirectCode))
+                redirectBuilder.append(XmlElement("HttpRedirectCode", redirectCode).toString())
             }
             if (!repalceKeyWith.isEmpty()) {
-                redirectBuilder.append(XmlElement("ReplaceKeyWith", repalceKeyWith))
+                redirectBuilder.append(XmlElement("ReplaceKeyWith", repalceKeyWith).toString())
             }
             if (!replaceKeyPrefixWith.isEmpty()) {
-                redirectBuilder.append(XmlElement("ReplaceKeyPrefixWith", replaceKeyPrefixWith))
+                redirectBuilder.append(XmlElement("ReplaceKeyPrefixWith", replaceKeyPrefixWith).toString())
             }
             if (redirect.getOrThrow().getRedirectProtocol().isSome()) {
                 redirectBuilder.append(
                     XmlElement(
                         "Protocol",
                         ProtocolEnum.getName(redirect.getOrThrow().getRedirectProtocol().getOrThrow())
-                    )
+                    ).toString()
                 )
             }
-            topBuilder.append(XmlElement("Redirect", redirectBuilder.toString()))
+            topBuilder.append(XmlElement("Redirect", redirectBuilder.toString()).toString())
         }
-        builder.append(XmlElement("RoutingRule", topBuilder.toString()))
+        builder.append(XmlElement("RoutingRule", topBuilder.toString()).toString())
 
         return builder
     }
@@ -590,12 +591,12 @@ public class ObsConvertor {
             var content = StringBuilder()
 
             if (part.getPartNumber() == 0) {
-                content.append(XmlElement("PartNumber", ""))
+                content.append(XmlElement("PartNumber", "").toString())
             } else {
-                content.append(XmlElement("PartNumber", part.getPartNumber().getOrThrow().toString()))
+                content.append(XmlElement("PartNumber", part.getPartNumber().getOrThrow().toString()).toString())
             }
-            content.append(XmlElement("ETag", part.getEtag().getOrThrow().toString()))
-            builder.append(XmlElement("Part", content.toString()))
+            content.append(XmlElement("ETag", part.getEtag().getOrThrow().toString()).toString())
+            builder.append(XmlElement("Part", content.toString()).toString())
         }
 
         return XmlElement("CompleteMultipartUpload", builder.toString()).toString()
